@@ -380,7 +380,10 @@ const I18N = {
     "goal.dayMin": "{m} min",
     "goal.tip": "Daily goal: {m} of {g} min today · Streak: {n}",
     "goal.met": "Daily goal reached! 🎉 Come back tomorrow to start a streak.",
-    "goal.metStreak": "Daily goal reached! 🔥 Streak: {n}"
+    "goal.metStreak": "Daily goal reached! 🔥 Streak: {n}",
+    "touch.send": "Send this page to my computer",
+    "touch.copied": "Link copied ✓ Paste it in a message or email to yourself",
+    "touch.shareText": "Typeroo: free touch typing lessons. Open this on a computer."
   },
   "es": {
     "tab.lessons": "Lecciones",
@@ -761,7 +764,10 @@ const I18N = {
     "goal.dayMin": "{m} min",
     "goal.tip": "Meta diaria: {m} de {g} min hoy · Racha: {n}",
     "goal.met": "¡Meta diaria cumplida! 🎉 Vuelve mañana para empezar una racha.",
-    "goal.metStreak": "¡Meta diaria cumplida! 🔥 Racha: {n}"
+    "goal.metStreak": "¡Meta diaria cumplida! 🔥 Racha: {n}",
+    "touch.send": "Enviar esta página a mi ordenador",
+    "touch.copied": "Enlace copiado ✓ Pégalo en un mensaje o correo para ti",
+    "touch.shareText": "Typeroo: curso de mecanografía gratis. Ábrelo en un ordenador."
   },
   "fr": {
     "tab.lessons": "Leçons",
@@ -1142,7 +1148,10 @@ const I18N = {
     "goal.dayMin": "{m} min",
     "goal.tip": "Objectif du jour : {m} sur {g} min aujourd'hui · Série : {n}",
     "goal.met": "Objectif du jour atteint ! 🎉 Revenez demain pour lancer une série.",
-    "goal.metStreak": "Objectif du jour atteint ! 🔥 Série : {n}"
+    "goal.metStreak": "Objectif du jour atteint ! 🔥 Série : {n}",
+    "touch.send": "Envoyer cette page sur mon ordinateur",
+    "touch.copied": "Lien copié ✓ Collez-le dans un message ou un e-mail à vous-même",
+    "touch.shareText": "Typeroo : cours de dactylographie gratuit. À ouvrir sur un ordinateur."
   },
   "de": {
     "tab.lessons": "Lektionen",
@@ -1523,7 +1532,10 @@ const I18N = {
     "goal.dayMin": "{m} Min.",
     "goal.tip": "Tagesziel: heute {m} von {g} Min. · Serie: {n}",
     "goal.met": "Tagesziel erreicht! 🎉 Komm morgen wieder, um eine Serie zu starten.",
-    "goal.metStreak": "Tagesziel erreicht! 🔥 Serie: {n}"
+    "goal.metStreak": "Tagesziel erreicht! 🔥 Serie: {n}",
+    "touch.send": "Diese Seite an meinen Computer senden",
+    "touch.copied": "Link kopiert ✓ Füge ihn in eine Nachricht oder E-Mail an dich ein",
+    "touch.shareText": "Typeroo: kostenlos Tippen lernen. Am Computer öffnen."
   },
   "pt": {
     "tab.lessons": "Lições",
@@ -1904,7 +1916,10 @@ const I18N = {
     "goal.dayMin": "{m} min",
     "goal.tip": "Meta diária: {m} de {g} min hoje · Sequência: {n}",
     "goal.met": "Meta diária atingida! 🎉 Volte amanhã para começar uma sequência.",
-    "goal.metStreak": "Meta diária atingida! 🔥 Sequência: {n}"
+    "goal.metStreak": "Meta diária atingida! 🔥 Sequência: {n}",
+    "touch.send": "Enviar esta página para o meu computador",
+    "touch.copied": "Link copiado ✓ Cole numa mensagem ou e-mail para você",
+    "touch.shareText": "Typeroo: curso de digitação grátis. Abra num computador."
   },
   "it": {
     "tab.lessons": "Lezioni",
@@ -2285,7 +2300,10 @@ const I18N = {
     "goal.dayMin": "{m} min",
     "goal.tip": "Obiettivo giornaliero: {m} di {g} min oggi · Serie: {n}",
     "goal.met": "Obiettivo giornaliero raggiunto! 🎉 Torna domani per iniziare una serie.",
-    "goal.metStreak": "Obiettivo giornaliero raggiunto! 🔥 Serie: {n}"
+    "goal.metStreak": "Obiettivo giornaliero raggiunto! 🔥 Serie: {n}",
+    "touch.send": "Invia questa pagina al mio computer",
+    "touch.copied": "Link copiato ✓ Incollalo in un messaggio o un'e-mail a te stesso",
+    "touch.shareText": "Typeroo: corso di dattilografia gratis. Aprilo su un computer."
   },
   "ru": {
     "tab.lessons": "Уроки",
@@ -2674,7 +2692,10 @@ const I18N = {
     "goal.dayMin": "{m} мин",
     "goal.tip": "Цель на день: сегодня {m} из {g} мин · Серия: {n}",
     "goal.met": "Цель на день выполнена! 🎉 Возвращайтесь завтра, чтобы начать серию.",
-    "goal.metStreak": "Цель на день выполнена! 🔥 Серия: {n}"
+    "goal.metStreak": "Цель на день выполнена! 🔥 Серия: {n}",
+    "touch.send": "Отправить эту страницу на компьютер",
+    "touch.copied": "Ссылка скопирована ✓ Вставьте её в сообщение или письмо себе",
+    "touch.shareText": "Typeroo: бесплатный клавиатурный тренажёр. Откройте на компьютере."
   },
   "el": {
     "tab.lessons": "Μαθήματα",
@@ -3055,7 +3076,10 @@ const I18N = {
     "goal.dayMin": "{m} λεπ.",
     "goal.tip": "Ημερήσιος στόχος: {m} από {g} λεπ. σήμερα · Σερί: {n}",
     "goal.met": "Ο ημερήσιος στόχος επιτεύχθηκε! 🎉 Ελάτε ξανά αύριο για να ξεκινήσει σερί.",
-    "goal.metStreak": "Ο ημερήσιος στόχος επιτεύχθηκε! 🔥 Σερί: {n}"
+    "goal.metStreak": "Ο ημερήσιος στόχος επιτεύχθηκε! 🔥 Σερί: {n}",
+    "touch.send": "Αποστολή της σελίδας στον υπολογιστή μου",
+    "touch.copied": "Ο σύνδεσμος αντιγράφηκε ✓ Επικολλήστε τον σε μήνυμα ή email προς εσάς",
+    "touch.shareText": "Typeroo: δωρεάν μαθήματα πληκτρολόγησης. Ανοίξτε το σε υπολογιστή."
   },
   "ar": {
     "tab.lessons": "الدروس",
@@ -3432,7 +3456,10 @@ const I18N = {
     "goal.dayMin": "{m} د",
     "goal.tip": "الهدف اليومي: {m} من {g} د اليوم · السلسلة: {n}",
     "goal.met": "تحقق الهدف اليومي! 🎉 عُد غدًا لتبدأ سلسلة.",
-    "goal.metStreak": "تحقق الهدف اليومي! 🔥 السلسلة: {n}"
+    "goal.metStreak": "تحقق الهدف اليومي! 🔥 السلسلة: {n}",
+    "touch.send": "أرسل هذه الصفحة إلى حاسوبي",
+    "touch.copied": "تم نسخ الرابط ✓ الصقه في رسالة أو بريد إلى نفسك",
+    "touch.shareText": "Typeroo: دروس مجانية للكتابة باللمس. افتحه على حاسوب."
   },
   "hi": {
     "tab.lessons": "पाठ",
@@ -3809,6 +3836,9 @@ const I18N = {
     "goal.dayMin": "{m} मिनट",
     "goal.tip": "दैनिक लक्ष्य: आज {g} में से {m} मिनट · लड़ी: {n}",
     "goal.met": "आज का लक्ष्य पूरा! 🎉 लड़ी शुरू करने के लिए कल फिर आएँ।",
-    "goal.metStreak": "आज का लक्ष्य पूरा! 🔥 लड़ी: {n}"
+    "goal.metStreak": "आज का लक्ष्य पूरा! 🔥 लड़ी: {n}",
+    "touch.send": "यह पेज मेरे कंप्यूटर पर भेजें",
+    "touch.copied": "लिंक कॉपी हो गया ✓ इसे खुद को मैसेज या ईमेल में भेजें",
+    "touch.shareText": "Typeroo: मुफ़्त टाइपिंग सीखें। इसे कंप्यूटर पर खोलें।"
   }
 };

@@ -128,3 +128,20 @@ function toggleSharePanel(info){
   };
   panel.scrollIntoView({block:'nearest'});
 }
+
+/* Phones and tablets without a keyboard: send the page's address on, to open it later on a computer.
+   The share sheet where there is one (email, messages, AirDrop), else the address is copied. */
+function pageLink(){
+  const canon = document.querySelector('link[rel="canonical"]')?.href;
+  if (canon) return canon;
+  return /^https?:$/.test(location.protocol) ? location.origin + location.pathname : SITE + '/';
+}
+function sendPageLink(btn){
+  const url = pageLink();
+  const copied = () => { btn.textContent = t('touch.copied'); setTimeout(() => { btn.textContent = t('touch.send'); }, 2500); };
+  const copy = () => copyText(url).then(copied, () => toast(url, 10000));   // can't copy: show it to copy by hand
+  if (navigator.share) navigator.share({title:document.title, text:t('touch.shareText'), url})
+    .catch(e => { if (e && e.name !== 'AbortError') copy(); });              // cancelled: nothing to do
+  else copy();
+}
+document.addEventListener('click', e => { const b = e.target.closest('#sendLinkBtn'); if (b) sendPageLink(b); });

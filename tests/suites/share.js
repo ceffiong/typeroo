@@ -70,6 +70,23 @@ try {
   setTestSettings({min:1, extras:false}); finishTimed(100, 61); shareBtn().click();
   const cb = $('#sharePanel [data-act="copy"]'); cb.click(); await wait(50);
   ok('copy shows confirmation', cb.textContent === 'Copied ✓' || $('#toast').classList.contains('show'), cb.textContent + ' / ' + $('#toast').textContent);
+  // "Send this page to my computer" on touch screens
+  closeModal();
+  const canon = document.querySelector('link[rel="canonical"]'), home = canon.href;
+  ok('send link: the page\'s canonical address', pageLink() === 'https://typeroo.org/', pageLink());
+  canon.href = 'https://typeroo.org/es/'; ok('send link follows the page', pageLink() === 'https://typeroo.org/es/');
+  canon.remove(); ok('send link without one: the site', pageLink() === 'https://typeroo.org/', pageLink()); document.head.appendChild(canon); canon.href = home;
+  const sb = $('#sendLinkBtn');
+  ok('send button labelled', sb && sb.textContent === 'Send this page to my computer', sb && sb.textContent);
+  let shared = null; const realShare = navigator.share;
+  Object.defineProperty(navigator, 'share', {configurable:true, value:d => { shared = d; return Promise.resolve(); }});
+  sb.click(); await wait(20);
+  ok('send uses the share sheet', shared && shared.url === 'https://typeroo.org/' && shared.text.includes('computer'), JSON.stringify(shared));
+  Object.defineProperty(navigator, 'share', {configurable:true, value:undefined});
+  $('#toast').textContent = ''; sb.click(); await wait(500);
+  ok('send without a share sheet copies or shows the link', sb.textContent.startsWith('Link copied') || $('#toast').textContent === 'https://typeroo.org/', sb.textContent + ' / ' + $('#toast').textContent);
+  Object.defineProperty(navigator, 'share', {configurable:true, value:realShare});
+  applyLanguage('fr'); ok('send button translated', $('#sendLinkBtn').textContent === 'Envoyer cette page sur mon ordinateur'); applyLanguage('en');
 } catch (e) { ok('crash', false, e.message + ' ' + e.stack); }
 ok('no page errors', !__errs.length, __errs.join(' ; '));
 document.body.setAttribute('data-results', R.join(' | '));
