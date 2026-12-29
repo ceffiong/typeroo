@@ -44,7 +44,9 @@ function cleanStore(raw){
   const d = migrateStore(JSON.parse(JSON.stringify(d0)));
   const out = {profiles:{}, games:{}, custom:[]};
   out.sessions = d.sessions.filter(s => isObj(s) && [s.t, s.wpm, s.acc, s.sec].every(v => num(v) !== null))
-    .slice(-500).map(s => ({t:s.t, mode:str(s.mode, 30), label:str(s.label), wpm:num(s.wpm, 0, 1000), acc:num(s.acc, 0, 100), sec:num(s.sec)}));
+    .slice(-500).map(s => ({t:s.t, mode:str(s.mode, 30), label:str(s.label), wpm:num(s.wpm, 0, 1000), acc:num(s.acc, 0, 100), sec:num(s.sec),
+      ...(Number.isInteger(s.lesson) && s.lesson >= 0 && s.lesson < 100 && LAYOUTS[s.layout] ? {lesson:s.lesson, layout:s.layout} : {}),
+      ...(typeof s.name === 'string' && s.name ? {name:str(s.name, 60)} : {})}));
   for (const [id, p] of Object.entries(isObj(d.profiles) ? d.profiles : {})){
     if (!LAYOUTS[id] || !isObj(p)) continue;
     const prof = out.profiles[id] = {keyStats:{}, lessons:{}, lastLesson:Math.round(num(p.lastLesson, 0, 99) || 0)};

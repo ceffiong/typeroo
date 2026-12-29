@@ -2,6 +2,7 @@
 /* ---------- Navigation ---------- */
 const TYPING_VIEWS = ['lessons', 'practice', 'race', 'sprint', 'perfect', 'custom'];
 function setView(v){
+  if (v !== view) window.scrollTo(0, 0);   // a different screen starts at the top
   view = v;
   const tab = ['race', 'sprint', 'perfect', 'arcade', 'word'].includes(v) ? 'games' : v === 'custom' ? 'mytext' : v;
   document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('active', b.dataset.view === tab));

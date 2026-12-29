@@ -76,7 +76,7 @@ function onKeyDown(e){
   if (e.target && e.target.closest && e.target.closest('input, textarea, select')) return;
   if ($('#modal').classList.contains('open')){
     if (e.key === 'Enter'){ e.preventDefault(); $('#dialog .primary')?.click(); }
-    else if (e.key === 'Escape'){ e.preventDefault(); closeModal(); restart(); }
+    else if (e.key === 'Escape'){ e.preventDefault(); dismissModal(); }
     return;
   }
   if (view === 'arcade') return arcadeKey(e);
@@ -131,7 +131,9 @@ function finish(){
     const st = P().keyStats[k] || (P().keyStats[k] = {h:0, m:0});
     st.h += session.hits[k] || 0; st.m += session.miss[k] || 0;
   }
-  store.sessions.push({t:Date.now(), mode:session.meta.mode, label:session.meta.label, wpm:+wpm.toFixed(1), acc:+acc.toFixed(1), sec:Math.round(sec)});
+  const m = session.meta;
+  store.sessions.push({t:Date.now(), mode:m.mode, label:m.label, wpm:+wpm.toFixed(1), acc:+acc.toFixed(1), sec:Math.round(sec),
+    ...(m.mode === 'lesson' ? {lesson:m.lesson, layout:layoutId} : {}), ...(m.name ? {name:m.name} : {})});
   if (store.sessions.length > 500) store.sessions.splice(0, store.sessions.length - 500);
   if (session.meta.mode === 'placement'){
     if (session.keystrokes < 10) store.sessions.pop();

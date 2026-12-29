@@ -2,6 +2,8 @@
 /* ---------- My text: practice your own words ---------- */
 let customCur = null, mtEditing = null;
 const cleanText = t => String(t).replace(/\r/g, '').replace(/[\t\n]+/g, ' ');
+/* Words of a text: pieces between spaces with at least one letter or digit, so a lone "-" or "—" isn't a word */
+const textWords = text => text.split(' ').filter(w => /[\p{L}\p{N}]/u.test(w));
 function splitParts(text, max = 320){
   const sentences = text.split(/(?<=[.!?…])\s+/), parts = [];
   let cur = '';
@@ -32,7 +34,7 @@ function mtForm(){
 function mtUpdateInfo(){
   const raw = $('#mtText').value, clean = adaptText(cleanText(raw));
   if (!raw.trim()){ $('#mtInfo').textContent = ''; return; }
-  const words = clean.split(' ').filter(Boolean).length, simp = simplifiedChars(raw);
+  const words = textWords(clean).length, simp = simplifiedChars(raw);
   let msg = tp('n.words', words) + ' · ' + tp('n.chars', clean.length);
   if (mtForm().mode === 'passage') msg += ' · ' + tp('n.parts', splitParts(clean).length);
   if (simp.size){
@@ -48,7 +50,7 @@ function renderMyText(){
   $('#mtHeading').textContent = t(mtEditing ? 'mt.editHeading' : 'mt.heading');
   const list = (store.custom || []).slice().sort((a, b) => b.t - a.t);
   $('#mtList').innerHTML = list.length ? list.map(c => {
-    const words = cleanText(c.text).split(' ').filter(Boolean).length;
+    const words = textWords(cleanText(c.text)).length;
     return `<div class="mt-item">
       <span class="nm"><b>${esc(c.name)}</b><span>${esc(LANGS[c.lang]?.name || t('mt.other'))} · ${esc(tp('n.words', words))} · ${esc(t(c.mode === 'words' ? 'mt.modeWords' : 'mt.modePassage'))}</span></span>
       <button class="btn sm primary" data-mt-play="${esc(c.id)}">${esc(t('btn.practice'))}</button>
@@ -59,8 +61,8 @@ function renderMyText(){
 }
 function practiceCustom(item){
   const clean = adaptText(cleanText(item.text));
-  if (!clean) return toast(t('mt.nothing'));
-  customCur = {...item, parts:splitParts(clean), words:[...new Set(clean.split(' ').filter(Boolean))], part:0};
+  if (!clean || item.mode === 'words' && !textWords(clean).length) return toast(t('mt.nothing'));
+  customCur = {...item, parts:splitParts(clean), words:[...new Set(textWords(clean))], part:0};
   setView('custom');
 }
 function startCustom(sameText){
@@ -80,7 +82,7 @@ function startCustom(sameText){
     const n = Math.min(25, Math.max(8, c.words.length));
     text = sameText && session?.meta.mode === 'custom' ? session.text : Array.from({length:n}, () => pick(c.words)).join(' ');
   } else text = c.parts[c.part];
-  startSession(text, {mode:'custom', label:t('mt.label', {name:c.name})});
+  startSession(text, {mode:'custom', name:c.name, label:t('mt.label', {name:c.name})});
 }
 function mtSave(practice){
   const f = mtForm();

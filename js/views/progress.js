@@ -1,4 +1,13 @@
 "use strict";
+/* A session's name in the current interface language. Saved names are only a fallback:
+   lessons from before lesson numbers were saved, or practised on another keyboard. */
+const MODE_TITLES = {practice:'tab.practice', race:'race.title', sprint:'sprint.title', perfect:'perfect.title', meteor:'meteor.title', placement:'pl.title'};
+function sessionLabel(s){
+  if (MODE_TITLES[s.mode]) return t(MODE_TITLES[s.mode]);
+  if (s.mode === 'lesson' && s.layout === layoutId && LESSONS[s.lesson]) return t('ls.title', {n:s.lesson + 1, name:LESSONS[s.lesson].name});
+  if (s.mode === 'custom' && s.name) return t('mt.label', {name:s.name});
+  return s.label;
+}
 /* ---------- Progress view ---------- */
 function lineChart(el, rows, {title, field, unit, fixedMax}){
   const W = 520, H = 200, P = {l:36, r:12, t:12, b:24};
@@ -34,7 +43,7 @@ function lineChart(el, rows, {title, field, unit, fixedMax}){
     const row = rows[i];
     xh.setAttribute('x1', x(i)); xh.setAttribute('x2', x(i)); xh.style.display = '';
     hd.setAttribute('cx', x(i)); hd.setAttribute('cy', y(row[field])); hd.style.display = '';
-    tip.innerHTML = `<b>${Math.round(row[field])}${unit}</b><br>${esc(row.label)}<br>${new Date(row.t).toLocaleString([], {month:'short', day:'numeric', hour:'numeric', minute:'2-digit'})}`;
+    tip.innerHTML = `<b>${Math.round(row[field])}${unit}</b><br>${esc(sessionLabel(row))}<br>${new Date(row.t).toLocaleString([], {month:'short', day:'numeric', hour:'numeric', minute:'2-digit'})}`;
     const scale = r.width / W, er = el.getBoundingClientRect();
     tip.style.left = (r.left - er.left + x(i) * scale) + 'px';
     tip.style.top = (r.top - er.top + y(row[field]) * scale - 10) + 'px';
@@ -77,7 +86,7 @@ function renderProgress(){
     <div class="card section">
       <details><summary>${esc(t('p.table', {n:S.length}))}</summary>
         <table><thead><tr><th>${esc(t('p.when'))}</th><th>${esc(t('p.activity'))}</th><th>${esc(t('p.speedCol'))}</th><th>${esc(t('p.accCol'))}</th><th>${esc(t('st.time'))}</th></tr></thead>
-        <tbody>${S.slice().reverse().map(s => `<tr><td>${new Date(s.t).toLocaleString(langId)}</td><td>${esc(s.label)}</td><td>${Math.round(s.wpm)}</td><td>${Math.round(s.acc)}</td><td>${fmtTime(s.sec)}</td></tr>`).join('')}</tbody></table>
+        <tbody>${S.slice().reverse().map(s => `<tr><td>${new Date(s.t).toLocaleString(langId)}</td><td>${esc(sessionLabel(s))}</td><td>${Math.round(s.wpm)}</td><td>${Math.round(s.acc)}</td><td>${fmtTime(s.sec)}</td></tr>`).join('')}</tbody></table>
       </details>
       <p style="margin:14px 0 0"><button class="btn" id="resetBtn">${esc(t('p.reset'))}</button>
         <span class="chip-label" style="margin-left:8px">${esc(t('p.minutes', {n:Math.round(totalMin)}))}</span></p>

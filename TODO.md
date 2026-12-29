@@ -12,12 +12,12 @@
 - [ ] Check by hand that typing and games pause when you switch to another tab or app
 
 ## Bugs found in testing
-- [ ] Smart practice lists number keys as weak but never drills them
-- [ ] The weakest-keys list can show keys at 0%
-- [ ] The scroll position carries over when you switch tabs
-- [ ] Clicking outside a dialog doesn't close it
-- [ ] A lone "-" counts as a word in drills
-- [ ] Sessions recorded before the translations keep their old labels in the Progress table (minor)
+- [x] Smart practice lists number keys as weak but never drills them: number and symbol keys now get drills (numbers, punctuation after words, brackets around words, joined words) on all 14 keyboards
+- [x] The weakest-keys list can show keys at 0%: keys missed less than 2% of the time no longer count as weak
+- [x] The scroll position carries over when you switch tabs: a new screen starts at the top
+- [x] Clicking outside a dialog doesn't close it: it now closes like Esc. Esc no longer restarts a lesson that's in progress
+- [x] A lone "-" counts as a word in drills: My text only counts and drills pieces with a letter or digit
+- [x] Old sessions keep their old labels: names now follow the interface language. Exception: lesson sessions saved before this fix keep their stored name
 
 ## Features and decisions
 - [x] Light/dark theme switch: Auto (follows the system), Light, Dark

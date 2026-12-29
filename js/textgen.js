@@ -82,25 +82,50 @@ function lessonText(i){
 }
 
 /* ---------- Adaptive practice ---------- */
+/* Keys missed at least 2% of the time (and tried at least 8 times), worst first.
+   Rarer misses aren't a weakness, and rounded to a whole percent they would show as 0%. */
 function weakKeys(limit = 4){
   return Object.entries(P().keyStats)
     .map(([k, s]) => ({k, n: s.h + s.m, m: s.m, rate: s.m / Math.max(1, s.h + s.m)}))
-    .filter(r => r.n >= 8 && r.m > 0 && r.k !== 'space')
+    .filter(r => r.n >= 8 && r.rate >= 0.02 && r.k !== 'space')
     .sort((a, b) => b.rate - a.rate).slice(0, limit);
+}
+/* Characters a non-letter key types on its own, without and with Shift (accent keys left out) */
+function symbolChars(k){
+  const info = LAYOUT.charMap[k];
+  if (!info) return [];
+  return (LAYOUT.byCode[info.code] || []).filter(c => c && c !== ' ' && !isLetter(c) && !LAYOUT.dead[c] && keyInfo(c));
+}
+const PAIRS = {'(':')', '[':']', '{':'}', '<':'>', '«':'»', '"':'"', "'":"'", '`':'`'};
+const PAIRS_BACK = Object.fromEntries(Object.entries(PAIRS).map(([a, b]) => [b, a]));
+/* A drill item for a symbol: a number for digits, a word with the mark after it or around it, or two joined words */
+function symbolToken(c){
+  const w = pick(WORDS);
+  if (/\p{Nd}/u.test(c)){
+    const digits = [...'0123456789'].filter(d => keyInfo(d));
+    const n = Array.from({length:1 + Math.floor(Math.random() * 3)}, () => pick(digits));
+    n.splice(Math.floor(Math.random() * (n.length + 1)), 0, c);
+    return n.join('');
+  }
+  if (PAIRS[c] && keyInfo(PAIRS[c])) return c + w + PAIRS[c];
+  if (PAIRS_BACK[c] && keyInfo(PAIRS_BACK[c])) return PAIRS_BACK[c] + w + c;
+  if (/[.,;:!?…،؟؛।]/.test(c)) return w + c;
+  return w + c + pick(WORDS);
 }
 function genPractice(){
   const focus = weakKeys().map(r => r.k);
   const fl = focus.filter(isLetter);
-  const fp = focus.filter(k => [',','.','/',';',"'"].includes(k));
+  const syms = [...new Set(focus.filter(k => !isLetter(k)).flatMap(symbolChars))];
   if (!focus.length) return {focus, text: Array.from({length:20}, () => pick(WORDS)).join(' ')};
   const scored = WORDS.map(w => ({w, s: [...w].filter(c => fl.includes(c)).length})).filter(x => x.s > 0);
   const total = scored.reduce((a, x) => a + x.s, 0);
   const weighted = () => { let r = Math.random() * total; for (const x of scored){ r -= x.s; if (r <= 0) return x.w; } return scored[0].w; };
   const out = [];
+  let turn = 0;
   for (let i = 0; i < 20; i++){
-    let w = (scored.length && Math.random() < 0.75) ? weighted() : pick(WORDS);
-    if (fp.length && Math.random() < 0.3) w += pick(fp);
-    out.push(w);
+    // weak number and symbol keys take turns: every third item, or two in three when no letter is weak
+    if (syms.length && (i % 3 === 1 || !fl.length && i % 3 !== 0)) out.push(symbolToken(syms[turn++ % syms.length]));
+    else out.push((scored.length && Math.random() < 0.75) ? weighted() : pick(WORDS));
   }
   return {focus, text: out.join(' ')};
 }

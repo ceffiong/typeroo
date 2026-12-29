@@ -60,3 +60,14 @@ function openDialog({title, sub, tiles, missed, errors = 0, msg, buttons}){
   $('#modal').classList.add('open');
 }
 function closeModal(){ $('#modal').classList.remove('open'); $('#dialog').classList.remove('wide'); }
+/* Esc, or a click outside the dialog: close it. A finished game or session starts again, one in progress
+   carries on (for example after opening the hand guide mid-lesson), and a finished placement test goes to the lesson. */
+function dismissModal(){
+  closeModal();
+  if (view === 'arcade' || view === 'word') return restart();
+  if (!session || !session.start || !session.done) return;
+  if (session.meta.mode === 'placement') startLesson(currentLesson); else restart();
+}
+let modalPressed = false;   // only a click that starts and ends outside the dialog closes it (not a text selection drag)
+$('#modal').addEventListener('pointerdown', e => { modalPressed = e.target === e.currentTarget; });
+$('#modal').addEventListener('click', e => { if (e.target === e.currentTarget && modalPressed) dismissModal(); modalPressed = false; });

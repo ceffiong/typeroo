@@ -153,7 +153,7 @@ function showHandGuide(){
   buildKeyboard($('#guideKb'));
   d.querySelector('[data-close]').onclick = closeModal;
   $('#modal').classList.add('open');
-  requestAnimationFrame(() => drawHands($('#guideKb'), null));
+  requestAnimationFrame(() => { const g = $('#guideKb'); if (g) drawHands(g, null); });   // the dialog may have changed by then
 }
 $('#guideBtn').onclick = showHandGuide;
 
