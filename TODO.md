@@ -3,7 +3,7 @@
 ## Launch setup (on GitHub, DNS and Google)
 - [x] Pages source set to GitHub Actions (stops GitHub's Jekyll build overwriting the site)
 - [x] Tick **Enforce HTTPS** in Settings → Pages once GitHub has issued the certificate for typeroo.org
-- [ ] Verify typeroo.org in GitHub account settings → Pages (DNS TXT record), so no one else can claim it
+- [x] Verify typeroo.org in GitHub account settings → Pages (DNS TXT record), so no one else can claim it
 - [x] Add typeroo.org to Google Search Console as a Domain property and submit `https://typeroo.org/sitemap.xml`
 
 ## Reviews
@@ -30,5 +30,6 @@
 - [ ] Move the test scripts from the scratchpad into a `tests/` folder in the repo
 - [ ] Blog, on hold: decide who writes the posts. Topic ideas: average typing speed, learning the home row, AZERTY vs QWERTY, Dvorak vs Colemak
 - [ ] Translated landing pages (`/de/`, `/fr/`, …) so Google can rank the site in other languages, including pages for the Russian, Greek, Arabic and Hindi keyboards
-- [ ] More landing pages: one per game, and the other keyboards (Spanish, Italian, Portuguese, UK)
+- [x] More landing pages: one per game (/typing-games/…/) and the UK, Spanish, Italian, Portuguese and Brazilian ABNT2 keyboards; games column in the footer
+- [ ] Ask Google Search Console to index the new pages (or just wait: they're in the sitemap)
 - [x] Visitor stats with Cloudflare Web Analytics (no cookies), described on the privacy page

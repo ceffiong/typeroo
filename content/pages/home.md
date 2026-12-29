@@ -28,7 +28,7 @@ When drills get dull, play one of eight [typing games](/typing-games/): blast fa
 
 ## Your keyboard, your language
 
-Typeroo supports 14 keyboard layouts, including US and UK QWERTY, [German QWERTZ](/keyboards/qwertz/), [French AZERTY](/keyboards/azerty/), Spanish, Italian, Portuguese, Brazilian ABNT2, Russian, Greek, Arabic, Hindi InScript, [Dvorak](/keyboards/dvorak/) and [Colemak](/keyboards/colemak/). It can detect your layout in browsers that allow it. Practice words come in 10 languages, and the interface is translated into all of them.
+Typeroo supports 14 keyboard layouts, including US and [UK QWERTY](/keyboards/uk/), [German QWERTZ](/keyboards/qwertz/), [French AZERTY](/keyboards/azerty/), [Spanish](/keyboards/spanish/), [Italian](/keyboards/italian/), [Portuguese](/keyboards/portuguese/), [Brazilian ABNT2](/keyboards/abnt2/), Russian, Greek, Arabic, Hindi InScript, [Dvorak](/keyboards/dvorak/) and [Colemak](/keyboards/colemak/). It can detect your layout in browsers that allow it. Practice words come in 10 languages, and the interface is translated into all of them.
 
 ## Questions
 

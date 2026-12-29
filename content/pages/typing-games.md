@@ -12,14 +12,14 @@ description: Eight free typing games that make practice fun, from Meteor Shower 
 
 | Game | What you do | Good for |
 |---|---|---|
-| **Meteor Shower** | Type each falling word to blast it before it lands. It speeds up every level. | Speed |
-| **Balloon Pop** | Type the letter on each rising balloon to pop it. Uses only the letters you've learned. | Beginners |
-| **Bot Race** | Race three bot cars by typing a short passage. The bots adapt to your speed. | Speed |
-| **60-Second Sprint** | Type as many words as you can in one minute, then beat your best. For a 1, 3 or 5-minute test, see the [typing test](/typing-test/). | Endurance |
-| **Hurdle Dash** | Your runner never stops. Type the label on each hurdle in time to leap it. | Rhythm |
-| **Word Unscramble** | Rearrange scrambled letters into a real word. Solve as many as you can in 90 seconds. | Spelling |
-| **Flash Recall** | A word or phrase flashes for a moment. Type it from memory. | Memory, accuracy |
-| **Perfect Run** | Keep typing until your first mistake, which ends the run. | Accuracy |
+| **[Meteor Shower](/typing-games/meteor-shower/)** | Type each falling word to blast it before it lands. It speeds up every level. | Speed |
+| **[Balloon Pop](/typing-games/balloon-pop/)** | Type the letter on each rising balloon to pop it. Uses only the letters you've learned. | Beginners |
+| **[Bot Race](/typing-games/bot-race/)** | Race three bot cars by typing a short passage. The bots adapt to your speed. | Speed |
+| **[60-Second Sprint](/typing-games/sprint/)** | Type as many words as you can in one minute, then beat your best. For a 1, 3 or 5-minute test, see the [typing test](/typing-test/). | Endurance |
+| **[Hurdle Dash](/typing-games/hurdle-dash/)** | Your runner never stops. Type the label on each hurdle in time to leap it. | Rhythm |
+| **[Word Unscramble](/typing-games/word-unscramble/)** | Rearrange scrambled letters into a real word. Solve as many as you can in 90 seconds. | Spelling |
+| **[Flash Recall](/typing-games/flash-recall/)** | A word or phrase flashes for a moment. Type it from memory. | Memory, accuracy |
+| **[Perfect Run](/typing-games/perfect-run/)** | Keep typing until your first mistake, which ends the run. | Accuracy |
 
 ## Games that teach
 

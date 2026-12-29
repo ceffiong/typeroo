@@ -120,6 +120,7 @@ function footer(){
   const about = [...(posts.length ? [{url:'/blog/', nav:'Blog'}] : []), ...group('About')];
   return `<footer class="site" lang="en"><div class="cols">
   <div><h2>Practice</h2>${list(group('Practice'))}</div>
+  <div><h2>Games</h2>${list(group('Games'))}</div>
   <div><h2>Keyboards</h2>${list(group('Keyboards'))}</div>
   <div><h2>${NAME}</h2>${list(about)}</div>
 </div>
