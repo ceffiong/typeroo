@@ -1,0 +1,51 @@
+/* Site pages around the app: page heading, the text below the app, footer, and plain article pages (blog, privacy) */
+.page-h1{margin:0 0 14px;font-size:15px;font-weight:600;color:var(--ink-2);letter-spacing:0}
+
+.prose{max-width:760px;margin:0 auto;padding:8px 24px 40px;font-size:16px;line-height:1.65}
+.prose h1{font-size:32px;line-height:1.2;letter-spacing:-.02em;margin:8px 0 12px}
+.prose h2{font-size:22px;line-height:1.3;letter-spacing:-.01em;margin:36px 0 10px}
+.prose h3{font-size:17px;margin:26px 0 8px}
+.prose p,.prose ul,.prose ol{margin:0 0 14px}
+.prose li{margin-bottom:6px}
+.prose a{color:var(--accent)}
+.prose code{font:14px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--surface-2);padding:1px 5px;border-radius:4px}
+.prose kbd{font:600 13px ui-monospace,SFMono-Regular,Menlo,monospace;padding:1px 6px;border-radius:5px;
+  background:var(--key);border:1px solid var(--border);box-shadow:0 2px 0 var(--key-edge)}
+.prose blockquote{margin:0 0 14px;padding:4px 16px;border-left:3px solid var(--accent);color:var(--ink-2)}
+.prose img{max-width:100%;height:auto;border-radius:8px}
+.prose hr{border:0;border-top:1px solid var(--border);margin:28px 0}
+.prose table{font-size:14px;margin:0 0 16px}
+.prose .lead{font-size:18px;color:var(--ink-2)}
+.prose .meta{font-size:14px;color:var(--ink-3);margin:0 0 24px}
+.prose .cta{display:inline-block;margin:6px 0 18px;padding:10px 18px;border-radius:8px;background:var(--accent);color:var(--accent-ink);
+  font-weight:600;text-decoration:none}
+.below-app{border-top:1px solid var(--border);margin-top:16px;padding-top:24px}
+
+.post-list{list-style:none;padding:0;margin:0}
+.post-list li{padding:18px 0;border-bottom:1px solid var(--border);margin:0}
+.post-list a{font-size:19px;font-weight:600;text-decoration:none}
+.post-list p{margin:4px 0 0;color:var(--ink-2)}
+.post-list time{font-size:13px;color:var(--ink-3)}
+
+header.site{justify-content:space-between}
+header.site .brand a{color:inherit;text-decoration:none}
+header.site nav a{color:var(--ink-2);padding:8px 14px;border-radius:8px;font-weight:500;text-decoration:none}
+header.site nav a:hover{background:var(--surface-2)}
+header.site nav a.active{background:var(--accent);color:var(--accent-ink)}
+
+footer.site{border-top:1px solid var(--border);background:var(--surface);color:var(--ink-2);font-size:14px;padding:28px 24px 36px}
+footer.site .cols{max-width:1060px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:20px 32px}
+footer.site h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);margin:0 0 8px}
+footer.site ul{list-style:none;padding:0;margin:0}
+footer.site li{margin:0 0 6px}
+footer.site a{color:var(--ink-2);text-decoration:none}
+footer.site a:hover{color:var(--accent)}
+footer.site .fine{max-width:1060px;margin:24px auto 0;font-size:13px;color:var(--ink-3)}
+
+@media (max-width:600px){
+  .prose{padding:4px 14px 32px;font-size:15.5px}
+  .prose h1{font-size:26px}
+  .prose h2{font-size:20px}
+  footer.site{padding:24px 14px 30px}
+  header.site nav a{padding:7px 10px}
+}

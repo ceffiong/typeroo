@@ -3,8 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Typeroo — Typing Tutor</title>
+<!-- build:head -->
+<title>Typeroo — Free Touch Typing Lessons, Typing Test and Games</title>
+<meta name="description" content="Learn to touch type for free with step-by-step lessons, a 60-second typing test, practice for your weak keys and typing games. 14 keyboard layouts.">
+<link rel="canonical" href="https://typeroo.org/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Typeroo">
+<meta property="og:title" content="Free touch typing lessons, typing test and games">
+<meta property="og:description" content="Learn to touch type for free with step-by-step lessons, a 60-second typing test, practice for your weak keys and typing games. 14 keyboard layouts.">
+<meta property="og:url" content="https://typeroo.org/">
+<meta property="og:image" content="https://typeroo.org/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Typeroo","url":"https://typeroo.org/"},{"@type":"WebApplication","name":"Typeroo","url":"https://typeroo.org/","description":"Learn to touch type for free with step-by-step lessons, a 60-second typing test, practice for your weak keys and typing games. 14 keyboard layouts.","applicationCategory":"EducationalApplication","operatingSystem":"Any (web browser with a physical keyboard)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"image":"https://typeroo.org/img/og.png"}]}</script>
+<!-- /build:head -->
+<meta name="theme-color" content="#2a78d6">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
 <link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/site.css">
 </head>
 <body>
 <header>
@@ -27,6 +45,8 @@
 <div id="toast" role="status"></div>
 
 <main>
+  <!-- build:intro --><h1 class="page-h1">Free touch typing lessons, typing test and games</h1><!-- /build:intro -->
+  <p id="touchNote" data-i18n="touch.note">Typeroo teaches typing on a physical keyboard. Connect one to your tablet, or come back on a computer.</p>
   <section id="view-type" class="layout">
     <aside id="lessonList" class="card"></aside>
     <div class="stage card">
@@ -150,6 +170,8 @@
 
   <section id="view-progress" hidden></section>
 </main>
+
+<!-- build:content --><!-- /build:content -->
 
 <div id="modal" role="dialog" aria-modal="true"><div class="dialog" id="dialog"></div></div>
 

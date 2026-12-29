@@ -28,11 +28,21 @@ function setView(v){
 }
 $('#tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setView(b.dataset.view); });
 
+/* A landing page can ask for a keyboard and a first screen: <html data-layout="fr" data-start="sprint"> */
+const PAGE = document.documentElement.dataset;
+const pageLayout = LAYOUTS[PAGE.layout] ? PAGE.layout : null;
+if (pageLayout && pageLayout !== layoutId){
+  const had = store.layout;
+  applyLayout(pageLayout);
+  if (had) toast(t('set.kbSet', {kb:layoutName(pageLayout)}), 6000);
+}
 renderLessonList();
 renderHandsBtn();
-setView('lessons');
-if (!store.onboarded && !store.sessions.length) showLevelPicker();
-if (!store.layout){                    // first run with layouts: auto-detect once
+const START_GAMES = ['meteor', 'balloons', 'race', 'sprint', 'hurdles', 'unscramble', 'recall', 'perfect'];
+if (START_GAMES.includes(PAGE.start)) openGame(PAGE.start);
+else setView(['practice', 'mytext', 'games', 'progress'].includes(PAGE.start) ? PAGE.start : 'lessons');
+if (!store.onboarded && !store.sessions.length && view === 'lessons') showLevelPicker();
+if (!store.layout && !pageLayout){     // first run with layouts: auto-detect once
   detectLayout().then(id => {
     if (id && id !== layoutId){ applyLayout(id); toast(t('set.autoDetected', {kb:layoutName(id)}), 6000); }
     else { store.layout = layoutId; saveStore(); }

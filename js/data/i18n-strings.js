@@ -346,7 +346,8 @@ const I18N = {
     "kb.return": "return",
     "kb.caps": "caps",
     "kb.shift": "shift",
-    "kb.space": "space"
+    "kb.space": "space",
+    "touch.note": "Typeroo teaches typing on a physical keyboard. Connect one to your tablet, or come back on a computer."
   },
   "es": {
     "tab.lessons": "Lecciones",
@@ -693,7 +694,8 @@ const I18N = {
     "kb.return": "intro",
     "kb.caps": "bloq mayús",
     "kb.shift": "mayús",
-    "kb.space": "espacio"
+    "kb.space": "espacio",
+    "touch.note": "Typeroo enseña a escribir con un teclado físico. Conecta uno a tu tableta o vuelve desde un ordenador."
   },
   "fr": {
     "tab.lessons": "Leçons",
@@ -1040,7 +1042,8 @@ const I18N = {
     "kb.return": "entrée",
     "kb.caps": "verr maj",
     "kb.shift": "maj",
-    "kb.space": "espace"
+    "kb.space": "espace",
+    "touch.note": "Typeroo apprend à taper sur un clavier physique. Connectez-en un à votre tablette ou revenez sur un ordinateur."
   },
   "de": {
     "tab.lessons": "Lektionen",
@@ -1387,7 +1390,8 @@ const I18N = {
     "kb.return": "Eingabe",
     "kb.caps": "Feststell",
     "kb.shift": "Umschalt",
-    "kb.space": "Leertaste"
+    "kb.space": "Leertaste",
+    "touch.note": "Typeroo bringt dir das Tippen auf einer echten Tastatur bei. Schließ eine an dein Tablet an oder komm am Computer wieder."
   },
   "pt": {
     "tab.lessons": "Lições",
@@ -1734,7 +1738,8 @@ const I18N = {
     "kb.return": "enter",
     "kb.caps": "caps",
     "kb.shift": "shift",
-    "kb.space": "espaço"
+    "kb.space": "espaço",
+    "touch.note": "O Typeroo ensina a digitar num teclado físico. Conecte um ao seu tablet ou volte pelo computador."
   },
   "it": {
     "tab.lessons": "Lezioni",
@@ -2081,7 +2086,8 @@ const I18N = {
     "kb.return": "invio",
     "kb.caps": "bloc maiusc",
     "kb.shift": "maiusc",
-    "kb.space": "spazio"
+    "kb.space": "spazio",
+    "touch.note": "Typeroo insegna a digitare su una tastiera fisica. Collegane una al tablet oppure torna da un computer."
   },
   "ru": {
     "tab.lessons": "Уроки",
@@ -2436,7 +2442,8 @@ const I18N = {
     "kb.return": "ввод",
     "kb.caps": "caps",
     "kb.shift": "shift",
-    "kb.space": "пробел"
+    "kb.space": "пробел",
+    "touch.note": "Typeroo учит печатать на физической клавиатуре. Подключите её к планшету или зайдите с компьютера."
   },
   "el": {
     "tab.lessons": "Μαθήματα",
@@ -2783,7 +2790,8 @@ const I18N = {
     "kb.return": "enter",
     "kb.caps": "caps",
     "kb.shift": "shift",
-    "kb.space": "διάστημα"
+    "kb.space": "διάστημα",
+    "touch.note": "Το Typeroo διδάσκει πληκτρολόγηση σε φυσικό πληκτρολόγιο. Σύνδεσε ένα στο tablet σου ή έλα ξανά από υπολογιστή."
   },
   "ar": {
     "tab.lessons": "الدروس",
@@ -3126,7 +3134,8 @@ const I18N = {
     "kb.return": "إدخال",
     "kb.caps": "caps",
     "kb.shift": "shift",
-    "kb.space": "مسافة"
+    "kb.space": "مسافة",
+    "touch.note": "يعلّمك Typeroo الكتابة على لوحة مفاتيح فعلية. وصّل لوحة مفاتيح بجهازك اللوحي، أو عد من جهاز كمبيوتر."
   },
   "hi": {
     "tab.lessons": "पाठ",
@@ -3469,6 +3478,7 @@ const I18N = {
     "kb.return": "एंटर",
     "kb.caps": "caps",
     "kb.shift": "shift",
-    "kb.space": "स्पेस"
+    "kb.space": "स्पेस",
+    "touch.note": "Typeroo असली कीबोर्ड पर टाइप करना सिखाता है। अपने टैबलेट से कीबोर्ड जोड़ें, या कंप्यूटर पर वापस आएँ।"
   }
 };
