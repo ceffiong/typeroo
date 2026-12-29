@@ -29,3 +29,7 @@ python3 -m http.server -d _site 8000       # then open http://localhost:8000
 ```
 
 Pushing to `main` builds and publishes the site with GitHub Actions (`.github/workflows/pages.yml`).
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).

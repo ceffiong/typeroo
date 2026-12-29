@@ -26,7 +26,7 @@
 - [x] Daily goal and streak: 🔥 counter with a progress ring in the header; window with today, streak, best streak, the last 14 days and a goal of 5–30 minutes. Counts finished lessons, practice, tests, My text and games; kept in backups
 - [ ] Ads, when there is enough traffic: reword the "no ads" promises (footer, home page questions, games page, privacy page), add a consent banner for the EU/UK, and keep ads away from the typing area and dialog buttons
 - [x] Light/dark theme switch: Auto (follows the system), Light, Dark
-- [ ] Choose a licence (MIT suggested) and add `LICENSE`
+- [x] Licence: MIT, in `LICENSE` (copyright holder: ceffiong)
 - [ ] Move the test scripts from the scratchpad into a `tests/` folder in the repo
 - [ ] Blog, on hold: decide who writes the posts. Topic ideas: average typing speed, learning the home row, AZERTY vs QWERTY, Dvorak vs Colemak
 - [x] Translated landing pages: a home page and a typing-test page in each of the 9 other languages (`/es/`, `/fr/`, `/de/`, `/pt/`, `/it/`, `/ru/`, `/el/`, `/ar/`, `/hi/`), with hreflang links, the app labels translated in the HTML, and a Languages list in the footer. The Russian, Greek, Arabic and Hindi pages open their keyboard
