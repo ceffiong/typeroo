@@ -16,7 +16,7 @@ const NAME = 'Typeroo';
 const COPY = ['css', 'js', 'img', 'site.webmanifest', 'CNAME'];
 /* Visitor stats: Cloudflare Web Analytics (no cookies). Paste the site token from the Cloudflare dashboard;
    empty means no stats script. Only the published site counts visits, not index.html opened locally. */
-const CF_ANALYTICS_TOKEN = '';
+const CF_ANALYTICS_TOKEN = 'f7472eafe984433cbe00cd990e95fe64';
 const STATS = CF_ANALYTICS_TOKEN
   ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${CF_ANALYTICS_TOKEN}"}'></script>\n`
   : '';

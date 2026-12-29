@@ -6,9 +6,9 @@ nav: Privacy
 group: About
 order: 1
 h1: Privacy
-description: Typeroo has no accounts, no ads and no tracking. Your typing progress is stored only in your own browser.
+description: Typeroo has no accounts and no cookies. Your typing progress is stored only in your own browser. We count visits without identifying you.
 ---
-**Short version:** Typeroo doesn't collect your data. Your progress stays in your browser.
+**Short version:** Your progress stays in your browser. We count visits to the site, without cookies and without identifying you.
 
 ## What Typeroo stores
 
@@ -19,8 +19,14 @@ To move your progress to another browser or device, use **Export backup** on the
 ## What Typeroo doesn't do
 
 - No accounts and no sign-in.
-- No cookies, ads, analytics or tracking scripts.
+- No cookies, and no ads at the moment.
 - What you type is processed in your browser and isn't sent anywhere.
+
+## Visitor statistics
+
+We use [Cloudflare Web Analytics](https://www.cloudflare.com/web-analytics/) to count visits, so we can see which pages are useful. It doesn't use cookies or store anything on your device, and it doesn't follow you across other sites. For each page view it records things like the page address, the site that linked to it, your browser and device type, and your country. We only see totals. See [Cloudflare's privacy policy](https://www.cloudflare.com/privacypolicy/).
+
+Browser extensions that block trackers usually block this too, and Typeroo works the same either way.
 
 ## Hosting
 
