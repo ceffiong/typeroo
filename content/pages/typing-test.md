@@ -1,5 +1,6 @@
 ---
 permalink: /typing-test/
+alt: test
 title: "Free Typing Test: Check Your WPM in 60 Seconds"
 nav: Typing test
 group: Practice

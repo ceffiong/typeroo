@@ -38,6 +38,8 @@ if (pageLayout && pageLayout !== layoutId){
   applyLayout(pageLayout);
   if (had) toast(t('set.kbSet', {kb:layoutName(pageLayout)}), 6000);
 }
+/* A page in another language (/es/, /fr/, ...) shows the app in that language */
+if (LANGS[PAGE.lang] && PAGE.lang !== langId) applyLanguage(PAGE.lang);
 renderLessonList();
 renderHandsBtn();
 const START_GAMES = ['meteor', 'balloons', 'race', 'sprint', 'hurdles', 'unscramble', 'recall', 'perfect'];

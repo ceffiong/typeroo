@@ -18,6 +18,7 @@ The app is plain HTML, CSS and JavaScript with no build step. Open `index.html` 
 Pages and blog posts are Markdown files with a few settings at the top:
 
 - `content/pages/`: the home page and landing pages. Each one is the app plus its own title, description, heading and text. Settings: `permalink`, `title`, `description`, `h1`, `start` (the screen to open: `lessons`, `practice`, `games` or a game such as `sprint`), `keyboard` (a layout id such as `fr`), and `nav`/`group`/`order` for the footer. `type: doc` makes a plain text page instead.
+- Translated pages live in `content/pages/<lang>/` (`es`, `fr`, `de`, `pt`, `it`, `ru`, `el`, `ar`, `hi`) with `lang: es`. They show the app in that language, its labels translated in the HTML from `js/data/i18n-strings.js`. `alt: home` or `alt: test` links a page to its translations (hreflang tags; the English page is the default). Footer and other site text for each language is in `SITE_TEXT` in `tools/build.mjs`.
 - `content/blog/`: posts named `YYYY-MM-DD-slug.md`, with `title` and `description`. The blog index and RSS feed appear once there is a post.
 
 Build and preview:

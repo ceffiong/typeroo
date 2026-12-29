@@ -22,6 +22,36 @@ const STATS = CF_ANALYTICS_TOKEN
   : '';
 const withStats = html => html.replace('</body>', STATS + '</body>');
 
+/* Languages of the site. A page in another language says so with "lang: es" in its front matter,
+   and "alt: home" (or another key) joins it to its translations, for hreflang links. */
+const LANG_ORDER = ['en', 'es', 'fr', 'de', 'pt', 'it', 'ru', 'el', 'ar', 'hi'];
+const RTL = ['ar'];
+const HREFLANG = {pt:'pt-BR'};
+const SITE_TEXT = {
+  en:{name:'English', langs:'Languages', fine:'is free, with no account and no ads. Your progress stays in your browser.'},
+  es:{name:'Español', langs:'Idiomas', site:'Typeroo en español', fine:'es gratis, sin cuenta y sin anuncios. Tu progreso se guarda en tu navegador.'},
+  fr:{name:'Français', langs:'Langues', site:'Typeroo en français', fine:'est gratuit, sans compte et sans publicité. Votre progression reste dans votre navigateur.'},
+  de:{name:'Deutsch', langs:'Sprachen', site:'Typeroo auf Deutsch', fine:'ist kostenlos, ohne Konto und ohne Werbung. Dein Fortschritt bleibt in deinem Browser.'},
+  pt:{name:'Português (Brasil)', langs:'Idiomas', site:'Typeroo em português', fine:'é grátis, sem conta e sem anúncios. Seu progresso fica no seu navegador.'},
+  it:{name:'Italiano', langs:'Lingue', site:'Typeroo in italiano', fine:'è gratuito, senza account e senza pubblicità. I tuoi progressi restano nel browser.'},
+  ru:{name:'Русский', langs:'Языки', site:'Typeroo на русском', fine:'бесплатный, без регистрации и без рекламы. Ваш прогресс хранится в браузере.'},
+  el:{name:'Ελληνικά', langs:'Γλώσσες', site:'Το Typeroo στα ελληνικά', fine:'είναι δωρεάν, χωρίς λογαριασμό και χωρίς διαφημίσεις. Η πρόοδός σας μένει στον browser σας.'},
+  ar:{name:'العربية', langs:'اللغات', site:'Typeroo بالعربية', fine:'مجاني، بلا حساب وبلا إعلانات. يبقى تقدمك في متصفحك.'},
+  hi:{name:'हिन्दी', langs:'भाषाएँ', site:'Typeroo हिन्दी में', fine:'मुफ़्त है, बिना अकाउंट और बिना विज्ञापन के। आपकी प्रगति आपके ब्राउज़र में ही रहती है।'},
+};
+/* The app's own interface strings, to put its static labels into the page's language */
+const I18N = new Function(fs.readFileSync(path.join(ROOT, 'js/data/i18n-strings.js'), 'utf8').replace(/^"use strict";/, '') + ';return I18N')();
+function translateShell(html, lang){
+  if (lang === 'en') return html;
+  const tr = k => I18N[lang]?.[k] ?? I18N.en[k];
+  return html
+    .replace(/(<([a-z0-9]+)\b[^>]*\sdata-i18n="([^"]+)"[^>]*>)([^<]*)(<\/\2>)/g, (m, open, tag, k, text, close) => tr(k) != null ? open + esc(tr(k)) + close : m)
+    .replace(/<[a-z0-9]+\b[^>]*\sdata-i18n-(title|ph)="([^"]+)"[^>]*>/g, (m, kind, k) => {
+      const attr = kind === 'title' ? 'title' : 'placeholder';
+      return tr(k) == null ? m : m.replace(new RegExp(`\\s${attr}="[^"]*"`), ` ${attr}="${esc(tr(k))}"`);
+    });
+}
+
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 function write(rel, html){
@@ -78,7 +108,11 @@ for (const p of [...pages, ...posts]){
 for (const p of pages){
   if (!p.permalink) throw new Error(`${p.src}: missing permalink`);
   p.url = p.permalink;
+  p.lang = p.lang || 'en';
+  if (!SITE_TEXT[p.lang]) throw new Error(`${p.src}: unknown lang ${p.lang}`);
 }
+const translations = p => p.alt ? pages.filter(q => q.alt === p.alt).sort((a, b) => LANG_ORDER.indexOf(a.lang) - LANG_ORDER.indexOf(b.lang)) : [];
+const homes = pages.filter(p => p.alt === 'home').sort((a, b) => LANG_ORDER.indexOf(a.lang) - LANG_ORDER.indexOf(b.lang));
 const urls = new Set();
 for (const p of [...pages, ...posts]){ if (urls.has(p.url)) throw new Error(`two pages at ${p.url}`); urls.add(p.url); }
 
@@ -91,10 +125,10 @@ function headTags(p){
        ...(p.updated ? {dateModified:p.updated} : {}), url, image:img,
        author:p.author ? {'@type':'Person', name:p.author} : {'@type':'Organization', name:NAME, url:SITE + '/'},
        publisher:{'@type':'Organization', name:NAME, url:SITE + '/', logo:{'@type':'ImageObject', url:SITE + '/img/icon-512.png'}}}
-    : p.url === '/'
+    : p.alt === 'home'
       ? {'@context':'https://schema.org', '@graph':[
-          {'@type':'WebSite', name:NAME, url:SITE + '/'},
-          {'@type':'WebApplication', name:NAME, url:SITE + '/', description:p.description, applicationCategory:'EducationalApplication',
+          {'@type':'WebSite', name:NAME, url:SITE + '/', inLanguage:HREFLANG[p.lang] || p.lang},
+          {'@type':'WebApplication', name:NAME, url, description:p.description, applicationCategory:'EducationalApplication', inLanguage:HREFLANG[p.lang] || p.lang,
            operatingSystem:'Any (web browser with a physical keyboard)', isAccessibleForFree:true,
            offers:{'@type':'Offer', price:'0', priceCurrency:'USD'}, image:img}]}
       : null;
@@ -109,33 +143,47 @@ function headTags(p){
     `<meta property="og:url" content="${url}">`,
     `<meta property="og:image" content="${img}">`,
     `<meta name="twitter:card" content="summary_large_image">`,
+    ...(translations(p).length > 1 ? [...translations(p).map(q => `<link rel="alternate" hreflang="${HREFLANG[q.lang] || q.lang}" href="${SITE + q.url}">`),
+      ...translations(p).filter(q => q.lang === 'en').map(q => `<link rel="alternate" hreflang="x-default" href="${SITE + q.url}">`)] : []),
     ...(posts.length ? [`<link rel="alternate" type="application/rss+xml" title="${NAME} blog" href="${SITE}/blog/feed.xml">`] : []),
     ...(p.noindex === 'true' ? ['<meta name="robots" content="noindex">'] : []),
     ...(ld ? [`<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>`] : []),
   ].join('\n');
 }
-function footer(){
-  const group = g => pages.filter(p => p.group === g).sort((a, b) => (+a.order || 99) - (+b.order || 99));
+function footer(lang = 'en'){
+  const order = (a, b) => (+a.order || 99) - (+b.order || 99);
+  const group = g => pages.filter(p => p.lang === 'en' && p.group === g).sort(order);
   const list = items => `<ul>${items.map(p => `<li><a href="${p.url}">${esc(p.nav || p.title)}</a></li>`).join('')}</ul>`;
+  const langList = `<ul>${homes.map(h => `<li><a href="${h.url}" lang="${h.lang}" hreflang="${HREFLANG[h.lang] || h.lang}"${RTL.includes(h.lang) ? ' dir="rtl"' : ''}>${esc(SITE_TEXT[h.lang].name)}</a></li>`).join('')}</ul>`;
+  const T = SITE_TEXT[lang], fine = `<p class="fine">${NAME} ${esc(T.fine)}</p>`;
+  if (lang !== 'en') return `<footer class="site" lang="${lang}"${RTL.includes(lang) ? ' dir="rtl"' : ''}><div class="cols">
+  <div><h2>${esc(T.site)}</h2>${list(pages.filter(p => p.lang === lang).sort(order))}</div>
+  <div><h2>${esc(T.langs)}</h2>${langList}</div>
+</div>
+${fine}
+</footer>`;
   const about = [...(posts.length ? [{url:'/blog/', nav:'Blog'}] : []), ...group('About')];
   return `<footer class="site" lang="en"><div class="cols">
   <div><h2>Practice</h2>${list(group('Practice'))}</div>
   <div><h2>Games</h2>${list(group('Games'))}</div>
   <div><h2>Keyboards</h2>${list(group('Keyboards'))}</div>
   <div><h2>${NAME}</h2>${list(about)}</div>
+  ${homes.length > 1 ? `<div><h2>${SITE_TEXT.en.langs}</h2>${langList}</div>` : ''}
 </div>
-<p class="fine">${NAME} is free, with no account and no ads. Your progress stays in your browser.</p>
+${fine}
 </footer>`;
 }
 const SHELL = read('index.html');
 
 function appPage(p){
-  let html = replaceBlock(SHELL, 'head', headTags(p));
-  html = replaceBlock(html, 'intro', `<h1 class="page-h1">${esc(p.h1 || p.title)}</h1>`);
-  const body = p.html.trim() ? `<div class="below-app"><article class="prose" lang="en">\n${p.html}\n</article></div>\n` : '';
-  html = replaceBlock(html, 'content', body + footer());
-  const attrs = [p.start && `data-start="${esc(p.start)}"`, p.keyboard && `data-layout="${esc(p.keyboard)}"`, p.minutes && `data-minutes="${esc(p.minutes)}"`].filter(Boolean).join(' ');
-  if (attrs) html = html.replace('<html lang="en">', `<html lang="en" ${attrs}>`);
+  let html = replaceBlock(translateShell(SHELL, p.lang), 'head', headTags(p));
+  const dir = RTL.includes(p.lang) ? ' dir="rtl"' : '';   // the text only: the app and its keyboard stay left to right
+  html = replaceBlock(html, 'intro', `<h1 class="page-h1"${dir}>${esc(p.h1 || p.title)}</h1>`);
+  const body = p.html.trim() ? `<div class="below-app"><article class="prose" lang="${p.lang}"${dir}>\n${p.html}\n</article></div>\n` : '';
+  html = replaceBlock(html, 'content', body + footer(p.lang));
+  const attrs = [`lang="${p.lang}"`, p.lang !== 'en' && `data-lang="${p.lang}"`,
+    p.start && `data-start="${esc(p.start)}"`, p.keyboard && `data-layout="${esc(p.keyboard)}"`, p.minutes && `data-minutes="${esc(p.minutes)}"`].filter(Boolean).join(' ');
+  html = html.replace('<html lang="en">', `<html ${attrs}>`);
   return withStats(absolutize(html));
 }
 /* Plain article page: blog, privacy, 404 */

@@ -29,7 +29,9 @@
 - [ ] Choose a licence (MIT suggested) and add `LICENSE`
 - [ ] Move the test scripts from the scratchpad into a `tests/` folder in the repo
 - [ ] Blog, on hold: decide who writes the posts. Topic ideas: average typing speed, learning the home row, AZERTY vs QWERTY, Dvorak vs Colemak
-- [ ] Translated landing pages (`/de/`, `/fr/`, …) so Google can rank the site in other languages, including pages for the Russian, Greek, Arabic and Hindi keyboards
+- [x] Translated landing pages: a home page and a typing-test page in each of the 9 other languages (`/es/`, `/fr/`, `/de/`, `/pt/`, `/it/`, `/ru/`, `/el/`, `/ar/`, `/hi/`), with hreflang links, the app labels translated in the HTML, and a Languages list in the footer. The Russian, Greek, Arabic and Hindi pages open their keyboard
+- [ ] Ask native speakers to read the translated pages in `content/pages/<lang>/` (written by Claude)
+- [ ] Later: translate more pages (games, keyboards) once the first ones get traffic
 - [x] More landing pages: one per game (/typing-games/…/) and the UK, Spanish, Italian, Portuguese and Brazilian ABNT2 keyboards; games column in the footer
 - [ ] Ask Google Search Console to index the new pages (or just wait: they're in the sitemap)
 - [x] Visitor stats with Cloudflare Web Analytics (no cookies), described on the privacy page

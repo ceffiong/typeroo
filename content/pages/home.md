@@ -1,5 +1,6 @@
 ---
 permalink: /
+alt: home
 fullTitle: Typeroo — Free Touch Typing Lessons, Typing Test and Games
 title: Free touch typing lessons, typing test and games
 h1: Free touch typing lessons, typing test and games
