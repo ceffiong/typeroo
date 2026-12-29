@@ -379,6 +379,7 @@ function arcadeOver(){
     st.h += arc.hits[k] || 0; st.m += arc.miss[k] || 0;
   }
   const g = gameStore(arc.type); g.played++;
+  logPractice(arc.playTime);
   const newBest = arc.score > g.best; if (newBest) g.best = arc.score;
   const G = ARCADE[arc.type];
   if (arc.type === 'meteor' && arc.chars >= 10)

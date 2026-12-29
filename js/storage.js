@@ -79,11 +79,15 @@ function cleanStore(raw){
     if (typeof d.settings.hands === 'boolean') st.hands = d.settings.hands;
     const ts = d.settings.test;
     if (isObj(ts) && [1, 3, 5].includes(ts.min)) st.test = {min:ts.min, extras:ts.extras === true};
+    if ([5, 10, 15, 20, 30].includes(d.settings.goal)) st.goal = d.settings.goal;
     if (Object.keys(st).length) out.settings = st;
   }
   if (isObj(d.tests)) for (const [k, g] of Object.entries(d.tests))
     if (/^[135]p?$/.test(k) && isObj(g)) (out.tests ||= {})[k] = {best:num(g.best, 0, 1000) || 0, played:Math.round(num(g.played) || 0)};
   if (ids.has(d.gameSource)) out.gameSource = d.gameSource;
+  if (isObj(d.days)) for (const [k, v] of Object.entries(d.days).slice(-1000))
+    if (/^\d{4}-\d\d-\d\d$/.test(k) && isObj(v) && num(v.s) !== null) (out.days ||= {})[k] = {s:Math.round(num(v.s, 0, 86400)), ...(v.ok === true ? {ok:true} : {})};
+  if (num(d.bestStreak, 0, 1e5)) out.bestStreak = Math.round(d.bestStreak);
   out.onboarded = true;
   return out;
 }

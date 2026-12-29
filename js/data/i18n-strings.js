@@ -368,7 +368,19 @@ const I18N = {
     "share.save": "Save image",
     "share.keyboard": "Keyboard",
     "share.text": "I typed {n} {u} with {a}% accuracy on Typeroo ({label}). Can you beat it?",
-    "share.textPerf": "I typed {n} characters without a single mistake on Typeroo ({label}). Can you beat it?"
+    "share.textPerf": "I typed {n} characters without a single mistake on Typeroo ({label}). Can you beat it?",
+    "goal.title": "Daily goal",
+    "goal.sub": "Type a few minutes every day to keep your streak going.",
+    "goal.today": "Today",
+    "goal.min": "min",
+    "goal.streak": "Streak (days)",
+    "goal.best": "Best streak",
+    "goal.pick": "Daily goal:",
+    "goal.close": "Done",
+    "goal.dayMin": "{m} min",
+    "goal.tip": "Daily goal: {m} of {g} min today · Streak: {n}",
+    "goal.met": "Daily goal reached! 🎉 Come back tomorrow to start a streak.",
+    "goal.metStreak": "Daily goal reached! 🔥 Streak: {n}"
   },
   "es": {
     "tab.lessons": "Lecciones",
@@ -737,7 +749,19 @@ const I18N = {
     "share.save": "Guardar imagen",
     "share.keyboard": "Teclado",
     "share.text": "Escribí a {n} {u} con un {a}% de precisión en Typeroo ({label}). ¿Puedes superarlo?",
-    "share.textPerf": "Escribí {n} caracteres sin un solo error en Typeroo ({label}). ¿Puedes superarlo?"
+    "share.textPerf": "Escribí {n} caracteres sin un solo error en Typeroo ({label}). ¿Puedes superarlo?",
+    "goal.title": "Meta diaria",
+    "goal.sub": "Escribe unos minutos cada día para mantener tu racha.",
+    "goal.today": "Hoy",
+    "goal.min": "min",
+    "goal.streak": "Racha (días)",
+    "goal.best": "Mejor racha",
+    "goal.pick": "Meta diaria:",
+    "goal.close": "Listo",
+    "goal.dayMin": "{m} min",
+    "goal.tip": "Meta diaria: {m} de {g} min hoy · Racha: {n}",
+    "goal.met": "¡Meta diaria cumplida! 🎉 Vuelve mañana para empezar una racha.",
+    "goal.metStreak": "¡Meta diaria cumplida! 🔥 Racha: {n}"
   },
   "fr": {
     "tab.lessons": "Leçons",
@@ -1106,7 +1130,19 @@ const I18N = {
     "share.save": "Enregistrer l'image",
     "share.keyboard": "Clavier",
     "share.text": "J'ai tapé à {n} {u} avec {a} % de précision sur Typeroo ({label}). Tu peux faire mieux ?",
-    "share.textPerf": "J'ai tapé {n} caractères sans une seule faute sur Typeroo ({label}). Tu peux faire mieux ?"
+    "share.textPerf": "J'ai tapé {n} caractères sans une seule faute sur Typeroo ({label}). Tu peux faire mieux ?",
+    "goal.title": "Objectif du jour",
+    "goal.sub": "Tapez quelques minutes chaque jour pour garder votre série.",
+    "goal.today": "Aujourd'hui",
+    "goal.min": "min",
+    "goal.streak": "Série (jours)",
+    "goal.best": "Meilleure série",
+    "goal.pick": "Objectif du jour :",
+    "goal.close": "OK",
+    "goal.dayMin": "{m} min",
+    "goal.tip": "Objectif du jour : {m} sur {g} min aujourd'hui · Série : {n}",
+    "goal.met": "Objectif du jour atteint ! 🎉 Revenez demain pour lancer une série.",
+    "goal.metStreak": "Objectif du jour atteint ! 🔥 Série : {n}"
   },
   "de": {
     "tab.lessons": "Lektionen",
@@ -1475,7 +1511,19 @@ const I18N = {
     "share.save": "Bild speichern",
     "share.keyboard": "Tastatur",
     "share.text": "Ich habe auf Typeroo {n} {u} mit {a} % Genauigkeit getippt ({label}). Schaffst du mehr?",
-    "share.textPerf": "Ich habe auf Typeroo {n} Zeichen ohne einen einzigen Fehler getippt ({label}). Schaffst du mehr?"
+    "share.textPerf": "Ich habe auf Typeroo {n} Zeichen ohne einen einzigen Fehler getippt ({label}). Schaffst du mehr?",
+    "goal.title": "Tagesziel",
+    "goal.sub": "Tippe jeden Tag ein paar Minuten, damit deine Serie weiterläuft.",
+    "goal.today": "Heute",
+    "goal.min": "Min.",
+    "goal.streak": "Serie (Tage)",
+    "goal.best": "Beste Serie",
+    "goal.pick": "Tagesziel:",
+    "goal.close": "Fertig",
+    "goal.dayMin": "{m} Min.",
+    "goal.tip": "Tagesziel: heute {m} von {g} Min. · Serie: {n}",
+    "goal.met": "Tagesziel erreicht! 🎉 Komm morgen wieder, um eine Serie zu starten.",
+    "goal.metStreak": "Tagesziel erreicht! 🔥 Serie: {n}"
   },
   "pt": {
     "tab.lessons": "Lições",
@@ -1844,7 +1892,19 @@ const I18N = {
     "share.save": "Salvar imagem",
     "share.keyboard": "Teclado",
     "share.text": "Digitei a {n} {u} com {a}% de precisão no Typeroo ({label}). Você consegue superar?",
-    "share.textPerf": "Digitei {n} caracteres sem nenhum erro no Typeroo ({label}). Você consegue superar?"
+    "share.textPerf": "Digitei {n} caracteres sem nenhum erro no Typeroo ({label}). Você consegue superar?",
+    "goal.title": "Meta diária",
+    "goal.sub": "Digite alguns minutos todos os dias para manter sua sequência.",
+    "goal.today": "Hoje",
+    "goal.min": "min",
+    "goal.streak": "Sequência (dias)",
+    "goal.best": "Melhor sequência",
+    "goal.pick": "Meta diária:",
+    "goal.close": "Pronto",
+    "goal.dayMin": "{m} min",
+    "goal.tip": "Meta diária: {m} de {g} min hoje · Sequência: {n}",
+    "goal.met": "Meta diária atingida! 🎉 Volte amanhã para começar uma sequência.",
+    "goal.metStreak": "Meta diária atingida! 🔥 Sequência: {n}"
   },
   "it": {
     "tab.lessons": "Lezioni",
@@ -2213,7 +2273,19 @@ const I18N = {
     "share.save": "Salva immagine",
     "share.keyboard": "Tastiera",
     "share.text": "Ho digitato a {n} {u} con il {a}% di precisione su Typeroo ({label}). Riesci a fare meglio?",
-    "share.textPerf": "Ho digitato {n} caratteri senza un solo errore su Typeroo ({label}). Riesci a fare meglio?"
+    "share.textPerf": "Ho digitato {n} caratteri senza un solo errore su Typeroo ({label}). Riesci a fare meglio?",
+    "goal.title": "Obiettivo giornaliero",
+    "goal.sub": "Digita qualche minuto ogni giorno per mantenere la serie.",
+    "goal.today": "Oggi",
+    "goal.min": "min",
+    "goal.streak": "Serie (giorni)",
+    "goal.best": "Serie migliore",
+    "goal.pick": "Obiettivo giornaliero:",
+    "goal.close": "Fatto",
+    "goal.dayMin": "{m} min",
+    "goal.tip": "Obiettivo giornaliero: {m} di {g} min oggi · Serie: {n}",
+    "goal.met": "Obiettivo giornaliero raggiunto! 🎉 Torna domani per iniziare una serie.",
+    "goal.metStreak": "Obiettivo giornaliero raggiunto! 🔥 Serie: {n}"
   },
   "ru": {
     "tab.lessons": "Уроки",
@@ -2590,7 +2662,19 @@ const I18N = {
     "share.save": "Сохранить картинку",
     "share.keyboard": "Клавиатура",
     "share.text": "Я печатаю {n} {u} с точностью {a}% на Typeroo ({label}). Сможешь быстрее?",
-    "share.textPerf": "Мой результат на Typeroo: {n} симв. без единой ошибки ({label}). Сможешь больше?"
+    "share.textPerf": "Мой результат на Typeroo: {n} симв. без единой ошибки ({label}). Сможешь больше?",
+    "goal.title": "Цель на день",
+    "goal.sub": "Печатайте несколько минут каждый день, чтобы не прерывать серию.",
+    "goal.today": "Сегодня",
+    "goal.min": "мин",
+    "goal.streak": "Серия (дни)",
+    "goal.best": "Лучшая серия",
+    "goal.pick": "Цель на день:",
+    "goal.close": "Готово",
+    "goal.dayMin": "{m} мин",
+    "goal.tip": "Цель на день: сегодня {m} из {g} мин · Серия: {n}",
+    "goal.met": "Цель на день выполнена! 🎉 Возвращайтесь завтра, чтобы начать серию.",
+    "goal.metStreak": "Цель на день выполнена! 🔥 Серия: {n}"
   },
   "el": {
     "tab.lessons": "Μαθήματα",
@@ -2959,7 +3043,19 @@ const I18N = {
     "share.save": "Αποθήκευση εικόνας",
     "share.keyboard": "Πληκτρολόγιο",
     "share.text": "Πληκτρολόγησα {n} {u} με ακρίβεια {a}% στο Typeroo ({label}). Μπορείς καλύτερα;",
-    "share.textPerf": "Πληκτρολόγησα {n} χαρακτήρες χωρίς ούτε ένα λάθος στο Typeroo ({label}). Μπορείς καλύτερα;"
+    "share.textPerf": "Πληκτρολόγησα {n} χαρακτήρες χωρίς ούτε ένα λάθος στο Typeroo ({label}). Μπορείς καλύτερα;",
+    "goal.title": "Ημερήσιος στόχος",
+    "goal.sub": "Πληκτρολογήστε λίγα λεπτά κάθε μέρα για να συνεχίσει το σερί σας.",
+    "goal.today": "Σήμερα",
+    "goal.min": "λεπ.",
+    "goal.streak": "Σερί (ημέρες)",
+    "goal.best": "Καλύτερο σερί",
+    "goal.pick": "Ημερήσιος στόχος:",
+    "goal.close": "Τέλος",
+    "goal.dayMin": "{m} λεπ.",
+    "goal.tip": "Ημερήσιος στόχος: {m} από {g} λεπ. σήμερα · Σερί: {n}",
+    "goal.met": "Ο ημερήσιος στόχος επιτεύχθηκε! 🎉 Ελάτε ξανά αύριο για να ξεκινήσει σερί.",
+    "goal.metStreak": "Ο ημερήσιος στόχος επιτεύχθηκε! 🔥 Σερί: {n}"
   },
   "ar": {
     "tab.lessons": "الدروس",
@@ -3324,7 +3420,19 @@ const I18N = {
     "share.save": "حفظ الصورة",
     "share.keyboard": "لوحة المفاتيح",
     "share.text": "كتبتُ بسرعة {n} {u} بدقة {a}% على Typeroo ({label}). هل يمكنك التفوق علي؟",
-    "share.textPerf": "كتبتُ {n} حرفًا دون أي خطأ على Typeroo ({label}). هل يمكنك التفوق علي؟"
+    "share.textPerf": "كتبتُ {n} حرفًا دون أي خطأ على Typeroo ({label}). هل يمكنك التفوق علي؟",
+    "goal.title": "الهدف اليومي",
+    "goal.sub": "اكتب بضع دقائق كل يوم لتحافظ على سلسلتك.",
+    "goal.today": "اليوم",
+    "goal.min": "د",
+    "goal.streak": "السلسلة (أيام)",
+    "goal.best": "أفضل سلسلة",
+    "goal.pick": "الهدف اليومي:",
+    "goal.close": "تم",
+    "goal.dayMin": "{m} د",
+    "goal.tip": "الهدف اليومي: {m} من {g} د اليوم · السلسلة: {n}",
+    "goal.met": "تحقق الهدف اليومي! 🎉 عُد غدًا لتبدأ سلسلة.",
+    "goal.metStreak": "تحقق الهدف اليومي! 🔥 السلسلة: {n}"
   },
   "hi": {
     "tab.lessons": "पाठ",
@@ -3689,6 +3797,18 @@ const I18N = {
     "share.save": "इमेज सेव करें",
     "share.keyboard": "कीबोर्ड",
     "share.text": "मैंने Typeroo पर {a}% सटीकता के साथ {n} {u} टाइप किया ({label})। क्या आप इसे हरा सकते हैं?",
-    "share.textPerf": "मैंने Typeroo पर बिना एक भी गलती के {n} अक्षर टाइप किए ({label})। क्या आप इसे हरा सकते हैं?"
+    "share.textPerf": "मैंने Typeroo पर बिना एक भी गलती के {n} अक्षर टाइप किए ({label})। क्या आप इसे हरा सकते हैं?",
+    "goal.title": "दैनिक लक्ष्य",
+    "goal.sub": "अपनी लगातार अभ्यास की लड़ी बनाए रखने के लिए रोज़ कुछ मिनट टाइप करें।",
+    "goal.today": "आज",
+    "goal.min": "मिनट",
+    "goal.streak": "लड़ी (दिन)",
+    "goal.best": "सबसे लंबी लड़ी",
+    "goal.pick": "दैनिक लक्ष्य:",
+    "goal.close": "ठीक है",
+    "goal.dayMin": "{m} मिनट",
+    "goal.tip": "दैनिक लक्ष्य: आज {g} में से {m} मिनट · लड़ी: {n}",
+    "goal.met": "आज का लक्ष्य पूरा! 🎉 लड़ी शुरू करने के लिए कल फिर आएँ।",
+    "goal.metStreak": "आज का लक्ष्य पूरा! 🔥 लड़ी: {n}"
   }
 };

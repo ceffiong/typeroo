@@ -23,7 +23,7 @@
 ## Features and decisions
 - [x] Typing tests of 1, 3 and 5 minutes, with an option for punctuation and numbers, and landing pages for the 3- and 5-minute tests
 - [x] Shareable results: Share button on typing-test and speed-game results (race, sprint, perfect run) with a result picture, copy text, save image, X/Facebook/WhatsApp/LinkedIn links and the system share sheet. Check "Copy text" and "Other apps…" on a real phone
-- [ ] Daily goal and streak on the Lessons page (brings people back)
+- [x] Daily goal and streak: 🔥 counter with a progress ring in the header; window with today, streak, best streak, the last 14 days and a goal of 5–30 minutes. Counts finished lessons, practice, tests, My text and games; kept in backups
 - [ ] Ads, when there is enough traffic: reword the "no ads" promises (footer, home page questions, games page, privacy page), add a consent banner for the EU/UK, and keep ads away from the typing area and dialog buttons
 - [x] Light/dark theme switch: Auto (follows the system), Light, Dark
 - [ ] Choose a licence (MIT suggested) and add `LICENSE`

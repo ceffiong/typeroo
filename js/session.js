@@ -136,6 +136,7 @@ function finish(){
     ...(m.mode === 'lesson' ? {lesson:m.lesson, layout:layoutId} : {}), ...(m.name ? {name:m.name} : {}),
     ...(m.mode === 'test' ? {min:m.min, extras:m.extras} : {})});
   if (store.sessions.length > 500) store.sessions.splice(0, store.sessions.length - 500);
+  logPractice(sec);
   if (session.meta.mode === 'placement'){
     if (session.keystrokes < 10) store.sessions.pop();
     saveStore(); showPlacement(wpm, acc); return;

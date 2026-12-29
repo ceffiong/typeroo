@@ -29,6 +29,7 @@ function startWordGame(type){
 }
 function wgBegin(){
   wgOverlay(null); wg.state = 'play'; renderWgInput();
+  wg.began = performance.now(); wg.pausedMs = 0;   // play time, for the daily goal
   if (wg.type === 'unscramble'){ unscrambleClock(); nextUnscramble(); }
   else nextRecall();
 }
@@ -58,6 +59,7 @@ function pauseWordGame(){
 function resumeWordGame(){
   if (!wg || wg.state !== 'paused') return;
   wgOverlay(null);
+  wg.pausedMs = (wg.pausedMs || 0) + performance.now() - wg.pausedAt;
   if (wg.type === 'unscramble'){
     if (wg.current) wg.current.t += performance.now() - wg.pausedAt;   // the hint timer skips the pause too
     wg.state = 'play'; renderWgInput(); unscrambleClock();
@@ -207,6 +209,7 @@ function wgOver(){
     st.h += wg.hits[k] || 0; st.m += wg.miss[k] || 0;
   }
   const g = gameStore(wg.type); g.played++;
+  if (wg.began && wg.submits) logPractice((performance.now() - wg.began - (wg.pausedMs || 0)) / 1000);
   const newBest = wg.score > g.best; if (newBest) g.best = wg.score;
   saveStore();
   const tiles = wg.type === 'unscramble'

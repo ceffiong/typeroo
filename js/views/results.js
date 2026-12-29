@@ -55,7 +55,8 @@ function showResults(r){
     : [[t('st.speed'), Math.round(wpm), t('unit.wpm')], [t('st.accuracy'), Math.round(acc), '%'], [t('st.time'), fmtTime(sec), '']];
   openDialog({title, sub:session.meta.label, missed, errors:session.errors, msg, buttons, tiles});
 }
-function openDialog({title, sub, tiles, missed, errors = 0, msg, buttons}){
+function openDialog({title, sub, tiles, missed, errors = 0, msg, buttons, kind = ''}){
+  $('#dialog').dataset.kind = kind;   // 'info': closing it leaves the game or session as it was
   $('#dialog').innerHTML = `
     <h2>${title}</h2>
     <div class="sub">${esc(sub)}</div>
@@ -70,7 +71,9 @@ function closeModal(){ $('#modal').classList.remove('open'); $('#dialog').classL
 /* Esc, or a click outside the dialog: close it. A finished game or session starts again, one in progress
    carries on (for example after opening the hand guide mid-lesson), and a finished placement test goes to the lesson. */
 function dismissModal(){
+  const info = $('#dialog').dataset.kind === 'info';
   closeModal();
+  if (info) return;
   if (view === 'arcade' || view === 'word') return restart();
   if (!session || !session.start || !session.done) return;
   if (session.meta.mode === 'placement') startLesson(currentLesson); else restart();
