@@ -359,7 +359,16 @@ const I18N = {
     "test.best": "Your best: {n} wpm",
     "test.label": "Typing test · {n} min",
     "test.labelX": "Typing test · {n} min · punctuation and numbers",
-    "test.msg": "You typed about {n} words. Your best for this test: {b} wpm."
+    "test.msg": "You typed about {n} words. Your best for this test: {b} wpm.",
+    "share.btn": "Share",
+    "share.native": "Other apps…",
+    "share.copy": "Copy text",
+    "share.copied": "Copied ✓",
+    "share.copyFail": "Couldn't copy. Select the text and copy it yourself.",
+    "share.save": "Save image",
+    "share.keyboard": "Keyboard",
+    "share.text": "I typed {n} {u} with {a}% accuracy on Typeroo ({label}). Can you beat it?",
+    "share.textPerf": "I typed {n} characters without a single mistake on Typeroo ({label}). Can you beat it?"
   },
   "es": {
     "tab.lessons": "Lecciones",
@@ -719,7 +728,16 @@ const I18N = {
     "test.best": "Tu mejor marca: {n} ppm",
     "test.label": "Test de escritura · {n} min",
     "test.labelX": "Test de escritura · {n} min · puntuación y números",
-    "test.msg": "Escribiste unas {n} palabras. Tu mejor marca en este test: {b} ppm."
+    "test.msg": "Escribiste unas {n} palabras. Tu mejor marca en este test: {b} ppm.",
+    "share.btn": "Compartir",
+    "share.native": "Otras apps…",
+    "share.copy": "Copiar texto",
+    "share.copied": "Copiado ✓",
+    "share.copyFail": "No se pudo copiar. Selecciona el texto y cópialo tú.",
+    "share.save": "Guardar imagen",
+    "share.keyboard": "Teclado",
+    "share.text": "Escribí a {n} {u} con un {a}% de precisión en Typeroo ({label}). ¿Puedes superarlo?",
+    "share.textPerf": "Escribí {n} caracteres sin un solo error en Typeroo ({label}). ¿Puedes superarlo?"
   },
   "fr": {
     "tab.lessons": "Leçons",
@@ -1079,7 +1097,16 @@ const I18N = {
     "test.best": "Votre record : {n} mpm",
     "test.label": "Test de frappe · {n} min",
     "test.labelX": "Test de frappe · {n} min · ponctuation et chiffres",
-    "test.msg": "Vous avez tapé environ {n} mots. Votre record pour ce test : {b} mpm."
+    "test.msg": "Vous avez tapé environ {n} mots. Votre record pour ce test : {b} mpm.",
+    "share.btn": "Partager",
+    "share.native": "Autres applis…",
+    "share.copy": "Copier le texte",
+    "share.copied": "Copié ✓",
+    "share.copyFail": "Impossible de copier. Sélectionnez le texte et copiez-le vous-même.",
+    "share.save": "Enregistrer l'image",
+    "share.keyboard": "Clavier",
+    "share.text": "J'ai tapé à {n} {u} avec {a} % de précision sur Typeroo ({label}). Tu peux faire mieux ?",
+    "share.textPerf": "J'ai tapé {n} caractères sans une seule faute sur Typeroo ({label}). Tu peux faire mieux ?"
   },
   "de": {
     "tab.lessons": "Lektionen",
@@ -1439,7 +1466,16 @@ const I18N = {
     "test.best": "Dein Bestwert: {n} WpM",
     "test.label": "Tipptest · {n} Min.",
     "test.labelX": "Tipptest · {n} Min. · Satzzeichen und Zahlen",
-    "test.msg": "Du hast etwa {n} Wörter getippt. Dein Bestwert in diesem Test: {b} WpM."
+    "test.msg": "Du hast etwa {n} Wörter getippt. Dein Bestwert in diesem Test: {b} WpM.",
+    "share.btn": "Teilen",
+    "share.native": "Andere Apps …",
+    "share.copy": "Text kopieren",
+    "share.copied": "Kopiert ✓",
+    "share.copyFail": "Kopieren nicht möglich. Markiere den Text und kopiere ihn selbst.",
+    "share.save": "Bild speichern",
+    "share.keyboard": "Tastatur",
+    "share.text": "Ich habe auf Typeroo {n} {u} mit {a} % Genauigkeit getippt ({label}). Schaffst du mehr?",
+    "share.textPerf": "Ich habe auf Typeroo {n} Zeichen ohne einen einzigen Fehler getippt ({label}). Schaffst du mehr?"
   },
   "pt": {
     "tab.lessons": "Lições",
@@ -1799,7 +1835,16 @@ const I18N = {
     "test.best": "Seu recorde: {n} ppm",
     "test.label": "Teste de digitação · {n} min",
     "test.labelX": "Teste de digitação · {n} min · pontuação e números",
-    "test.msg": "Você digitou cerca de {n} palavras. Seu recorde neste teste: {b} ppm."
+    "test.msg": "Você digitou cerca de {n} palavras. Seu recorde neste teste: {b} ppm.",
+    "share.btn": "Compartilhar",
+    "share.native": "Outros apps…",
+    "share.copy": "Copiar texto",
+    "share.copied": "Copiado ✓",
+    "share.copyFail": "Não foi possível copiar. Selecione o texto e copie você mesmo.",
+    "share.save": "Salvar imagem",
+    "share.keyboard": "Teclado",
+    "share.text": "Digitei a {n} {u} com {a}% de precisão no Typeroo ({label}). Você consegue superar?",
+    "share.textPerf": "Digitei {n} caracteres sem nenhum erro no Typeroo ({label}). Você consegue superar?"
   },
   "it": {
     "tab.lessons": "Lezioni",
@@ -2159,7 +2204,16 @@ const I18N = {
     "test.best": "Il tuo record: {n} ppm",
     "test.label": "Test di digitazione · {n} min",
     "test.labelX": "Test di digitazione · {n} min · punteggiatura e numeri",
-    "test.msg": "Hai digitato circa {n} parole. Il tuo record in questo test: {b} ppm."
+    "test.msg": "Hai digitato circa {n} parole. Il tuo record in questo test: {b} ppm.",
+    "share.btn": "Condividi",
+    "share.native": "Altre app…",
+    "share.copy": "Copia testo",
+    "share.copied": "Copiato ✓",
+    "share.copyFail": "Impossibile copiare. Seleziona il testo e copialo tu.",
+    "share.save": "Salva immagine",
+    "share.keyboard": "Tastiera",
+    "share.text": "Ho digitato a {n} {u} con il {a}% di precisione su Typeroo ({label}). Riesci a fare meglio?",
+    "share.textPerf": "Ho digitato {n} caratteri senza un solo errore su Typeroo ({label}). Riesci a fare meglio?"
   },
   "ru": {
     "tab.lessons": "Уроки",
@@ -2527,7 +2581,16 @@ const I18N = {
     "test.best": "Ваш рекорд: {n} сл/мин",
     "test.label": "Тест скорости · {n} мин",
     "test.labelX": "Тест скорости · {n} мин · знаки и цифры",
-    "test.msg": "Вы напечатали около {n} слов. Ваш рекорд в этом тесте: {b} сл/мин."
+    "test.msg": "Вы напечатали около {n} слов. Ваш рекорд в этом тесте: {b} сл/мин.",
+    "share.btn": "Поделиться",
+    "share.native": "Другие приложения…",
+    "share.copy": "Копировать текст",
+    "share.copied": "Скопировано ✓",
+    "share.copyFail": "Не удалось скопировать. Выделите текст и скопируйте его вручную.",
+    "share.save": "Сохранить картинку",
+    "share.keyboard": "Клавиатура",
+    "share.text": "Я печатаю {n} {u} с точностью {a}% на Typeroo ({label}). Сможешь быстрее?",
+    "share.textPerf": "Мой результат на Typeroo: {n} симв. без единой ошибки ({label}). Сможешь больше?"
   },
   "el": {
     "tab.lessons": "Μαθήματα",
@@ -2887,7 +2950,16 @@ const I18N = {
     "test.best": "Το ρεκόρ σου: {n} λ/λ",
     "test.label": "Τεστ πληκτρολόγησης · {n} λεπ.",
     "test.labelX": "Τεστ πληκτρολόγησης · {n} λεπ. · στίξη και αριθμοί",
-    "test.msg": "Πληκτρολόγησες περίπου {n} λέξεις. Το ρεκόρ σου σε αυτό το τεστ: {b} λ/λ."
+    "test.msg": "Πληκτρολόγησες περίπου {n} λέξεις. Το ρεκόρ σου σε αυτό το τεστ: {b} λ/λ.",
+    "share.btn": "Κοινοποίηση",
+    "share.native": "Άλλες εφαρμογές…",
+    "share.copy": "Αντιγραφή κειμένου",
+    "share.copied": "Αντιγράφηκε ✓",
+    "share.copyFail": "Η αντιγραφή απέτυχε. Επιλέξτε το κείμενο και αντιγράψτε το μόνοι σας.",
+    "share.save": "Αποθήκευση εικόνας",
+    "share.keyboard": "Πληκτρολόγιο",
+    "share.text": "Πληκτρολόγησα {n} {u} με ακρίβεια {a}% στο Typeroo ({label}). Μπορείς καλύτερα;",
+    "share.textPerf": "Πληκτρολόγησα {n} χαρακτήρες χωρίς ούτε ένα λάθος στο Typeroo ({label}). Μπορείς καλύτερα;"
   },
   "ar": {
     "tab.lessons": "الدروس",
@@ -3243,7 +3315,16 @@ const I18N = {
     "test.best": "أفضل نتيجة لك: {n} ك/د",
     "test.label": "اختبار الكتابة · {n} د",
     "test.labelX": "اختبار الكتابة · {n} د · علامات الترقيم والأرقام",
-    "test.msg": "كتبت نحو {n} كلمة. أفضل نتيجة لك في هذا الاختبار: {b} ك/د."
+    "test.msg": "كتبت نحو {n} كلمة. أفضل نتيجة لك في هذا الاختبار: {b} ك/د.",
+    "share.btn": "مشاركة",
+    "share.native": "تطبيقات أخرى…",
+    "share.copy": "نسخ النص",
+    "share.copied": "تم النسخ ✓",
+    "share.copyFail": "تعذر النسخ. حدد النص وانسخه بنفسك.",
+    "share.save": "حفظ الصورة",
+    "share.keyboard": "لوحة المفاتيح",
+    "share.text": "كتبتُ بسرعة {n} {u} بدقة {a}% على Typeroo ({label}). هل يمكنك التفوق علي؟",
+    "share.textPerf": "كتبتُ {n} حرفًا دون أي خطأ على Typeroo ({label}). هل يمكنك التفوق علي؟"
   },
   "hi": {
     "tab.lessons": "पाठ",
@@ -3599,6 +3680,15 @@ const I18N = {
     "test.best": "आपका सबसे अच्छा: {n} श/मि",
     "test.label": "टाइपिंग टेस्ट · {n} मिनट",
     "test.labelX": "टाइपिंग टेस्ट · {n} मिनट · विराम चिह्न और अंक",
-    "test.msg": "आपने लगभग {n} शब्द टाइप किए। इस टेस्ट में आपका सबसे अच्छा: {b} श/मि।"
+    "test.msg": "आपने लगभग {n} शब्द टाइप किए। इस टेस्ट में आपका सबसे अच्छा: {b} श/मि।",
+    "share.btn": "शेयर करें",
+    "share.native": "अन्य ऐप्स…",
+    "share.copy": "टेक्स्ट कॉपी करें",
+    "share.copied": "कॉपी हो गया ✓",
+    "share.copyFail": "कॉपी नहीं हो सका। टेक्स्ट चुनकर खुद कॉपी करें।",
+    "share.save": "इमेज सेव करें",
+    "share.keyboard": "कीबोर्ड",
+    "share.text": "मैंने Typeroo पर {a}% सटीकता के साथ {n} {u} टाइप किया ({label})। क्या आप इसे हरा सकते हैं?",
+    "share.textPerf": "मैंने Typeroo पर बिना एक भी गलती के {n} अक्षर टाइप किए ({label})। क्या आप इसे हरा सकते हैं?"
   }
 };

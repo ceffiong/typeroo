@@ -1,6 +1,7 @@
 "use strict";
 /* ---------- Results modal ---------- */
-function showResults({wpm, acc, sec, passed, place, newBest}){
+function showResults(r){
+  const {wpm, acc, sec, passed, place, newBest} = r;
   const missed = Object.entries(session.miss).sort((a, b) => b[1] - a[1]).slice(0, 6);
   const mode = session.meta.mode;
   let title, msg;
@@ -46,6 +47,8 @@ function showResults({wpm, acc, sec, passed, place, newBest}){
   }
   else if (mode === 'perfect') buttons.push({label:t('btn.allGames'), fn:() => setView('games')}, {label:t('btn.tryAgain'), primary:true, fn:startPerfect});
   else buttons.push({label:t('btn.anotherDrill'), primary:true, fn:startPractice});
+  const share = shareInfo(r);
+  if (share) buttons.unshift({label:t('share.btn'), keep:true, share:true, fn:() => toggleSharePanel(share)});
 
   const tiles = mode === 'perfect'
     ? [[t('r.chars'), session.pos, ''], [t('st.speed'), Math.round(wpm), t('unit.wpm')], [t('st.time'), fmtTime(sec), '']]
@@ -59,8 +62,8 @@ function openDialog({title, sub, tiles, missed, errors = 0, msg, buttons}){
     <div class="tiles">${tiles.map(([l, v, u]) => `<div class="tile"><div class="lbl">${esc(l)}</div><div class="val">${esc(v)}${u ? `<small>${esc(u)}</small>` : ''}</div></div>`).join('')}</div>
     ${missed == null ? '' : missed.length ? `<p class="msg"><span class="chip-label">${esc(t('r.missed'))}</span>${missed.map(([k, n]) => `<span class="chip">${esc(keyLabel(k))} ×${n}</span>`).join(' ')}</p>` : errors ? '' : `<p class="msg">${esc(t('r.flawless'))}</p>`}
     <p class="msg">${msg}</p>
-    <div class="actions">${buttons.map((b, i) => `<button class="btn${b.primary ? ' primary' : ''}" data-b="${i}">${esc(b.label)}</button>`).join('')}</div>`;
-  $('#dialog').querySelectorAll('[data-b]').forEach(el => el.onclick = () => { closeModal(); buttons[+el.dataset.b].fn(); });
+    <div class="actions">${buttons.map((b, i) => `<button class="btn${b.primary ? ' primary' : ''}" data-b="${i}"${b.share ? ' data-share aria-expanded="false"' : ''}>${esc(b.label)}</button>`).join('')}</div>`;
+  $('#dialog').querySelectorAll('[data-b]').forEach(el => el.onclick = () => { const b = buttons[+el.dataset.b]; if (!b.keep) closeModal(); b.fn(); });
   $('#modal').classList.add('open');
 }
 function closeModal(){ $('#modal').classList.remove('open'); $('#dialog').classList.remove('wide'); }

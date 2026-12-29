@@ -164,7 +164,14 @@ svg.hands{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
 .tile .val{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums}
 .tile .val small{font-size:14px;font-weight:500;color:var(--ink-2);margin-left:2px}
 .dialog .msg{margin:0 0 18px;color:var(--ink)}
-.dialog .actions{display:flex;gap:8px;justify-content:flex-end}
+.dialog .actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+#modal .dialog{max-height:100%;overflow-y:auto}
+.dialog .actions .btn.active{border-color:var(--accent);color:var(--accent)}
+.share-panel{margin:0 0 18px;padding-top:16px;border-top:1px solid var(--border)}
+.share-panel img{display:block;width:100%;height:auto;border-radius:10px;margin-bottom:10px}
+.share-text{margin:0 0 10px;font-size:13px;color:var(--ink-2);overflow-wrap:anywhere}
+.share-btns{display:flex;flex-wrap:wrap;gap:6px}
+.share-btns .btn{display:inline-flex;align-items:center;text-decoration:none;font-size:13px;padding:6px 12px}
 
 /* Progress */
 #view-progress h2{margin:0 0 16px}
