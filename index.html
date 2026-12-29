@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keystride — Typing Tutor</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header>
+  <div class="brand">Key<span>stride</span></div>
+  <nav id="tabs">
+    <button data-view="lessons" class="active" data-i18n="tab.lessons">Lessons</button>
+    <button data-view="practice" data-i18n="tab.practice">Smart practice</button>
+    <button data-view="mytext" data-i18n="tab.mytext">My text</button>
+    <button data-view="games" data-i18n="tab.games">Games</button>
+    <button data-view="progress" data-i18n="tab.progress">Progress</button>
+  </nav>
+  <div class="kbd-pick">
+    <label for="langSel">🌐 <span data-i18n="hdr.language">Language</span></label>
+    <select id="langSel"></select>
+    <label for="layoutSel">⌨️ <span data-i18n="hdr.keyboard">Keyboard</span></label>
+    <select id="layoutSel"></select>
+    <button class="btn sm" id="detectBtn" title="Detect the keyboard layout your computer is using" data-i18n-title="hdr.detectTip" data-i18n="hdr.detect">Detect</button>
+  </div>
+</header>
+<div id="toast" role="status"></div>
+
+<main>
+  <section id="view-type" class="layout">
+    <aside id="lessonList" class="card"></aside>
+    <div class="stage card">
+      <div class="mode-head" id="modeHead"></div>
+      <div id="race" hidden></div>
+      <div class="stats">
+        <div class="stat"><div class="lbl" data-i18n="st.speed">Speed</div><div class="val" id="sWpm">0 <small>wpm</small></div></div>
+        <div class="stat"><div class="lbl" data-i18n="st.accuracy">Accuracy</div><div class="val" id="sAcc">100%</div></div>
+        <div class="stat"><div class="lbl" data-i18n="st.errors">Errors</div><div class="val" id="sErr">0</div></div>
+        <div class="stat"><div class="lbl" data-i18n="st.time">Time</div><div class="val" id="sTime">0:00</div></div>
+      </div>
+      <div class="progressbar"><div id="pbar"></div></div>
+      <div class="textwrap">
+        <div id="text" aria-live="off"></div>
+        <div id="countdown"></div>
+        <div id="pauseOverlay"></div>
+      </div>
+      <div id="hint"></div>
+      <div class="kb fingers" id="keyboard"></div>
+      <div class="legend">
+        <span><i style="background:color-mix(in srgb,var(--s1) 35%,var(--key))"></i><span data-i18n="lg.pinky">Pinky</span></span>
+        <span><i style="background:color-mix(in srgb,var(--s2) 35%,var(--key))"></i><span data-i18n="lg.ring">Ring</span></span>
+        <span><i style="background:color-mix(in srgb,var(--s3) 35%,var(--key))"></i><span data-i18n="lg.middle">Middle</span></span>
+        <span><i style="background:color-mix(in srgb,var(--s4) 40%,var(--key))"></i><span data-i18n="lg.index">Index</span></span>
+        <span><i style="background:var(--accent)"></i><span data-i18n="lg.next">Next key</span></span>
+        <span style="margin-left:auto;display:flex;gap:8px;align-items:center">
+          <button class="btn sm" id="handsBtn"></button>
+          <button class="btn sm" id="guideBtn" data-i18n="btn.guide">Hand position guide</button>
+          <span data-i18n="lg.esc">Esc = restart</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-games" hidden>
+    <h2 style="margin:0 0 6px" data-i18n="g.title">Games</h2>
+    <p style="margin:0 0 18px;color:var(--ink-2)" data-i18n="g.sub">Practice that doesn't feel like practice. Your key stats from every game feed into Smart practice.</p>
+    <div class="mt-row" style="max-width:520px;margin:0 0 18px">
+      <label><span data-i18n="g.src">Words used in Meteor Shower, Hurdle Dash, Word Unscramble and Flash Recall</span>
+        <select id="gameSrc"></select></label>
+    </div>
+    <div class="games-grid" id="gamesGrid"></div>
+  </section>
+
+  <section id="view-arcade" hidden>
+    <div class="card stage">
+      <div class="mode-head">
+        <button class="btn" id="arcBack" data-i18n="btn.allGamesBack">← All games</button>
+        <h2 id="arcTitle"></h2>
+        <span class="chip-label" id="arcDesc"></span>
+        <span class="spacer"></span>
+        <button class="btn" id="arcRestart" data-i18n="btn.restart">Restart</button>
+      </div>
+      <div class="hud">
+        <div class="stat"><div class="lbl" data-i18n="st.score">Score</div><div class="val" id="hScore">0</div></div>
+        <div class="stat"><div class="lbl" data-i18n="st.level">Level</div><div class="val" id="hLevel">1</div></div>
+        <div class="stat"><div class="lbl" data-i18n="st.lives">Lives</div><div class="val" id="hLives"></div></div>
+        <div class="stat"><div class="lbl" data-i18n="st.combo">Combo</div><div class="val" id="hCombo">0</div></div>
+        <div class="stat"><div class="lbl" data-i18n="st.best">Best</div><div class="val" id="hBest">0</div></div>
+      </div>
+      <div class="arena"><canvas id="arcCanvas"></canvas><div id="arcOverlay"></div></div>
+      <div class="legend"><span data-i18n="lg.space">Space = start or resume</span><span data-i18n="lg.pause">The game pauses if you switch windows</span><span style="margin-left:auto" data-i18n="lg.esc">Esc = restart</span></div>
+    </div>
+  </section>
+
+  <section id="view-word" hidden>
+    <div class="card stage">
+      <div class="mode-head">
+        <button class="btn" data-back-games data-i18n="btn.allGamesBack">← All games</button>
+        <h2 id="wgTitle"></h2>
+        <span class="chip-label" id="wgDesc"></span>
+        <span class="spacer"></span>
+        <button class="btn" id="wgRestart" data-i18n="btn.restart">Restart</button>
+      </div>
+      <div class="hud">
+        <div class="stat"><div class="lbl" data-i18n="st.score">Score</div><div class="val" id="wgScore">0</div></div>
+        <div class="stat"><div class="lbl" id="wgLbl2"></div><div class="val" id="wgV2">0</div></div>
+        <div class="stat"><div class="lbl" id="wgLbl3"></div><div class="val" id="wgV3"></div></div>
+        <div class="stat"><div class="lbl" data-i18n="st.streak">Streak</div><div class="val" id="wgStreak">0</div></div>
+        <div class="stat"><div class="lbl" data-i18n="st.best">Best</div><div class="val" id="wgBest">0</div></div>
+      </div>
+      <div class="wg-board">
+        <div class="wg-prompt" id="wgPrompt"></div>
+        <div class="wg-bar" id="wgBar"><div></div></div>
+        <div class="wg-sub" id="wgSub"></div>
+        <div class="wg-input" id="wgInput"></div>
+        <div class="wg-feedback" id="wgFeedback"></div>
+        <div id="wgOverlay"></div>
+      </div>
+      <div class="legend" id="wgLegend"></div>
+    </div>
+  </section>
+
+  <section id="view-mytext" hidden>
+    <div class="mt-grid">
+      <div class="card section">
+        <h2 style="margin:0 0 4px" id="mtHeading" data-i18n="mt.heading">Practice your own text</h2>
+        <p class="note" data-i18n="mt.intro">Paste anything you want to practice: vocabulary you're learning, work terms, names, a poem, song lyrics, an email.</p>
+        <div class="mt-row">
+          <label><span data-i18n="mt.name">Name</span> <input id="mtName" maxlength="60" placeholder="e.g. Spanish verbs" data-i18n-ph="mt.namePh"></label>
+          <label><span data-i18n="mt.lang">Language</span> <select id="mtLang"></select></label>
+        </div>
+        <div class="mt-modes">
+          <label><input type="radio" name="mtMode" value="passage" checked> <span data-i18n="mt.asWritten">Type it as written</span></label>
+          <label><input type="radio" name="mtMode" value="words"> <span data-i18n="mt.mix">Mix the words into drills</span></label>
+        </div>
+        <textarea id="mtText" maxlength="20000" placeholder="Paste or type your text here…" data-i18n-ph="mt.textPh"></textarea>
+        <div class="mt-info" id="mtInfo"></div>
+        <div class="actions" style="justify-content:flex-start">
+          <button class="btn primary" id="mtSave" data-i18n="mt.save">Save and practice</button>
+          <button class="btn" id="mtTry" data-i18n="mt.try">Practice without saving</button>
+          <button class="btn" id="mtCancel" hidden data-i18n="mt.cancel">Cancel editing</button>
+        </div>
+      </div>
+      <div class="card section">
+        <h3 data-i18n="mt.saved">Saved texts</h3>
+        <div id="mtList"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-progress" hidden></section>
+</main>
+
+<div id="modal" role="dialog" aria-modal="true"><div class="dialog" id="dialog"></div></div>
+
+<script src="js/data/languages.js"></script>
+<script src="js/data/i18n-strings.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/layouts.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/helpers.js"></script>
+<script src="js/textgen.js"></script>
+<script src="js/keyboard.js"></script>
+<script src="js/session.js"></script>
+<script src="js/modes.js"></script>
+<script src="js/games/hub.js"></script>
+<script src="js/games/word-games.js"></script>
+<script src="js/games/arcade.js"></script>
+<script src="js/views/lessons.js"></script>
+<script src="js/views/results.js"></script>
+<script src="js/views/progress.js"></script>
+<script src="js/views/backup.js"></script>
+<script src="js/views/mytext.js"></script>
+<script src="js/settings.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
