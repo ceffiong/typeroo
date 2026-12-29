@@ -14,6 +14,13 @@ const OUT = path.join(ROOT, '_site');
 const SITE = 'https://typeroo.org';
 const NAME = 'Typeroo';
 const COPY = ['css', 'js', 'img', 'site.webmanifest', 'CNAME'];
+/* Visitor stats: Cloudflare Web Analytics (no cookies). Paste the site token from the Cloudflare dashboard;
+   empty means no stats script. Only the published site counts visits, not index.html opened locally. */
+const CF_ANALYTICS_TOKEN = '';
+const STATS = CF_ANALYTICS_TOKEN
+  ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${CF_ANALYTICS_TOKEN}"}'></script>\n`
+  : '';
+const withStats = html => html.replace('</body>', STATS + '</body>');
 
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
@@ -128,10 +135,11 @@ function appPage(p){
   html = replaceBlock(html, 'content', body + footer());
   const attrs = [p.start && `data-start="${esc(p.start)}"`, p.keyboard && `data-layout="${esc(p.keyboard)}"`].filter(Boolean).join(' ');
   if (attrs) html = html.replace('<html lang="en">', `<html lang="en" ${attrs}>`);
-  return absolutize(html);
+  return withStats(absolutize(html));
 }
 /* Plain article page: blog, privacy, 404 */
-function docPage(p, inner){
+function docPage(p, inner){ return withStats(docPageHTML(p, inner)); }
+function docPageHTML(p, inner){
   const head = SHELL.slice(SHELL.indexOf('<head>') + 6, SHELL.indexOf('</head>'))
     .replace(/<!-- build:head -->[\s\S]*?<!-- \/build:head -->/, headTags(p));
   const active = u => p.url.startsWith(u) && u !== '/' ? ' class="active"' : '';
