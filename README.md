@@ -28,7 +28,7 @@ node tools/build.mjs                       # writes the site to _site/
 python3 -m http.server -d _site 8000       # then open http://localhost:8000
 ```
 
-Pushing to `main` builds and publishes the site with GitHub Actions (`.github/workflows/pages.yml`).
+Pushing to `main` runs the tests, then builds and publishes the site with GitHub Actions (`.github/workflows/pages.yml`). If a test fails, nothing is published and the live site stays as it was. The full tests, with the sweep, run every Monday (`.github/workflows/tests-full.yml`).
 
 ## Tests
 

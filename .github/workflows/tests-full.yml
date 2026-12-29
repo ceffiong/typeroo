@@ -1,0 +1,19 @@
+# The full tests, including the sweep of every lesson and game on every language and keyboard
+# (about 8 minutes): every Monday, and on demand from the Actions tab ("Run workflow").
+name: Full tests
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tests/run.mjs all

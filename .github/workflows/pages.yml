@@ -1,4 +1,5 @@
-# Builds the site with tools/build.mjs and publishes it to GitHub Pages on every push to main.
+# On every push to main: runs the tests, and only if they pass, builds the site with tools/build.mjs
+# and publishes it to GitHub Pages. A failed test leaves the live site as it was.
 # One-time setup: repo Settings → Pages → Source: "GitHub Actions".
 name: Deploy site
 on:
@@ -13,7 +14,19 @@ concurrency:
   group: pages
   cancel-in-progress: true
 jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tests/run.mjs   # every suite except the long sweep, in the Chrome that GitHub's runners include
   build:
+    needs: test
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

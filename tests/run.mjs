@@ -43,7 +43,8 @@ const tmp = name => { const d = fs.mkdtempSync(path.join(os.tmpdir(), `typeroo-$
 
 /* Load a page headless and return <body data-results>, or null */
 function chrome(url, {profile, budget = 60000, size = '1100,900', flags = []} = {}){
-  const args = ['--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check', '--allow-file-access-from-files',
+  const args = ['--headless=new', '--disable-gpu', ...(process.env.CI ? ['--no-sandbox'] : []),   // GitHub's Linux runners don't allow Chrome's sandbox
+    '--no-first-run', '--no-default-browser-check', '--allow-file-access-from-files',
     `--user-data-dir=${profile}`, `--window-size=${size}`, `--virtual-time-budget=${budget}`, ...flags, '--dump-dom', url];
   return new Promise(resolve => {
     execFile(CHROME, args, {maxBuffer:64 << 20, timeout:budget + 120000}, (err, out) => {
