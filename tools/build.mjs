@@ -13,7 +13,7 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const OUT = path.join(ROOT, '_site');
 const SITE = 'https://typeroo.org';
 const NAME = 'Typeroo';
-const COPY = ['css', 'js', 'img', 'site.webmanifest'];
+const COPY = ['css', 'js', 'img', 'site.webmanifest', 'CNAME'];
 
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
