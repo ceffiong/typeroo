@@ -106,6 +106,32 @@ function startSprint(){
   startSession(Array.from({length:150}, () => pick(WORDS)).join(' '), {mode:'sprint', label:t('sprint.title'), limit:60});
 }
 
+/* ---------- Typing test: 1, 3 or 5 minutes, optionally with punctuation and numbers ---------- */
+const TEST_MINUTES = [1, 3, 5];
+const testSettings = () => ({min:1, extras:false, ...(store.settings?.test || {})});
+const testKey = ({min, extras}) => min + (extras ? 'p' : '');
+const testBest = s => (store.tests || {})[testKey(s)]?.best || 0;
+function setTestSettings(change){
+  store.settings = {...(store.settings || {}), test:{...testSettings(), ...change}}; saveStore();
+  if (view === 'test') startTest(); else setView('test');
+}
+function startTest(){
+  const s = testSettings(), best = testBest(s);
+  $('#modeHead').innerHTML = `
+    <h2>${esc(t('test.title'))}</h2>
+    <div class="seg" role="group" aria-label="${esc(t('st.time'))}">${TEST_MINUTES.map(m =>
+      `<button class="btn sm${m === s.min ? ' primary' : ''}" data-min="${m}" aria-pressed="${m === s.min}">${esc(t('test.min', {n:m}))}</button>`).join('')}</div>
+    <label class="chk"><input type="checkbox" id="testExtras"${s.extras ? ' checked' : ''}> ${esc(t('test.extras'))}</label>
+    ${best ? `<span class="chip-label">${esc(t('test.best', {n:best}))}</span>` : ''}
+    <span class="spacer"></span>
+    <button class="btn" id="newText">${esc(t('btn.newText'))}</button>`;
+  $('#modeHead').querySelectorAll('[data-min]').forEach(b => b.onclick = () => setTestSettings({min:+b.dataset.min}));
+  $('#testExtras').onchange = e => { e.target.blur(); setTestSettings({extras:e.target.checked}); };
+  $('#newText').onclick = startTest;
+  startSession(genTest(s.min, s.extras), {mode:'test', min:s.min, extras:s.extras,
+    label:t(s.extras ? 'test.labelX' : 'test.label', {n:s.min}), limit:s.min * 60});
+}
+
 /* ---------- Perfect run ---------- */
 function startPerfect(){
   const best = gameStore('perfect').best;

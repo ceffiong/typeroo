@@ -70,6 +70,19 @@ function genSentences(k){
   for (let i = 0; i < k && pool.length; i++) out.push(pool.splice(rand(pool.length), 1)[0]);
   return out.join(' ');
 }
+/* Typing test text: plain lower-case words, or (extras) capitals, punctuation and some numbers.
+   Long enough that nobody runs out: about 170 words a minute. */
+function genTest(minutes, extras){
+  const n = minutes * 170;
+  if (!extras){
+    const out = [];
+    while (out.length < n){ const w = pick(WORDS); if (w !== out[out.length - 1]) out.push(w); }
+    return out.join(' ');
+  }
+  const digitsOk = [...'0123456789'].every(typeable);
+  return genPunct(n).split(' ').map(w => digitsOk && /^\p{Ll}+$/u.test(w) && Math.random() < 0.07
+    ? String(rand(Math.random() < 0.6 ? 100 : 10000)) : w).join(' ');
+}
 function lessonText(i){
   const L = LESSONS[i];
   switch (L.type){

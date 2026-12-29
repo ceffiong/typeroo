@@ -3,7 +3,7 @@ permalink: /learn-touch-typing/
 title: "Learn Touch Typing: Free Step-by-Step Lessons"
 nav: Learn touch typing
 group: Practice
-order: 2
+order: 4
 h1: Learn touch typing with free step-by-step lessons
 start: lessons
 description: Free touch typing lessons for beginners and improvers. Learn the home row first, add two keys per lesson, and see which finger presses each key. No sign-up.

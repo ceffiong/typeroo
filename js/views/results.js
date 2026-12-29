@@ -10,6 +10,9 @@ function showResults({wpm, acc, sec, passed, place, newBest}){
   } else if (mode === 'sprint'){
     title = t(newBest ? 'r.pb' : 'r.timeUp');
     msg = t('r.sprintMsg', {n:Math.round(session.pos / 5), b:gameStore('sprint').best});
+  } else if (mode === 'test'){
+    title = t(newBest ? 'r.pb' : 'r.timeUp');
+    msg = t('test.msg', {n:Math.round(session.pos / 5), b:testBest(session.meta)});
   } else if (mode === 'perfect'){
     const all = session.pos >= session.text.length;
     title = t(all ? 'r.flawlessRun' : newBest ? 'r.newRecord' : 'r.runOver');
@@ -30,6 +33,7 @@ function showResults({wpm, acc, sec, passed, place, newBest}){
     if (currentLesson < LESSONS.length - 1) buttons.push({label:t('btn.nextLesson'), primary:passed, fn:() => startLesson(currentLesson + 1)});
     if (!passed || currentLesson === LESSONS.length - 1) buttons[0].primary = true;
   } else if (mode === 'race') buttons.push({label:t('btn.allGames'), fn:() => setView('games')}, {label:t('btn.raceAgain'), primary:true, fn:startRace});
+  else if (mode === 'test') buttons.push({label:t('tab.practice'), fn:() => setView('practice')}, {label:t('btn.tryAgain'), primary:true, fn:startTest});
   else if (mode === 'sprint') buttons.push({label:t('btn.allGames'), fn:() => setView('games')}, {label:t('btn.sprintAgain'), primary:true, fn:startSprint});
   else if (mode === 'custom'){
     const c = customCur, more = c.mode === 'passage' && c.part < c.parts.length - 1;

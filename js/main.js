@@ -1,6 +1,6 @@
 "use strict";
 /* ---------- Navigation ---------- */
-const TYPING_VIEWS = ['lessons', 'practice', 'race', 'sprint', 'perfect', 'custom'];
+const TYPING_VIEWS = ['lessons', 'practice', 'test', 'race', 'sprint', 'perfect', 'custom'];
 function setView(v){
   if (v !== view) window.scrollTo(0, 0);   // a different screen starts at the top
   view = v;
@@ -19,6 +19,7 @@ function setView(v){
   else if (v === 'practice') startPractice();
   else if (v === 'race') startRace();
   else if (v === 'sprint') startSprint();
+  else if (v === 'test') startTest();
   else if (v === 'perfect') startPerfect();
   else if (v === 'arcade') startArcade(arcType);
   else if (v === 'word') startWordGame(wgType);
@@ -41,7 +42,10 @@ renderLessonList();
 renderHandsBtn();
 const START_GAMES = ['meteor', 'balloons', 'race', 'sprint', 'hurdles', 'unscramble', 'recall', 'perfect'];
 if (START_GAMES.includes(PAGE.start)) openGame(PAGE.start);
-else setView(['practice', 'mytext', 'games', 'progress'].includes(PAGE.start) ? PAGE.start : 'lessons');
+else {
+  if (PAGE.start === 'test' && TEST_MINUTES.includes(+PAGE.minutes)) store.settings = {...(store.settings || {}), test:{...testSettings(), min:+PAGE.minutes}};
+  setView(['practice', 'test', 'mytext', 'games', 'progress'].includes(PAGE.start) ? PAGE.start : 'lessons');
+}
 if (!store.onboarded && !store.sessions.length && view === 'lessons') showLevelPicker();
 if (!store.layout && !pageLayout){     // first run with layouts: auto-detect once
   detectLayout().then(id => {

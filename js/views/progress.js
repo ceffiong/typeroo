@@ -6,6 +6,7 @@ function sessionLabel(s){
   if (MODE_TITLES[s.mode]) return t(MODE_TITLES[s.mode]);
   if (s.mode === 'lesson' && s.layout === layoutId && LESSONS[s.lesson]) return t('ls.title', {n:s.lesson + 1, name:LESSONS[s.lesson].name});
   if (s.mode === 'custom' && s.name) return t('mt.label', {name:s.name});
+  if (s.mode === 'test' && TEST_MINUTES.includes(s.min)) return t(s.extras ? 'test.labelX' : 'test.label', {n:s.min});
   return s.label;
 }
 /* ---------- Progress view ---------- */

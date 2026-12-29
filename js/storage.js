@@ -46,7 +46,8 @@ function cleanStore(raw){
   out.sessions = d.sessions.filter(s => isObj(s) && [s.t, s.wpm, s.acc, s.sec].every(v => num(v) !== null))
     .slice(-500).map(s => ({t:s.t, mode:str(s.mode, 30), label:str(s.label), wpm:num(s.wpm, 0, 1000), acc:num(s.acc, 0, 100), sec:num(s.sec),
       ...(Number.isInteger(s.lesson) && s.lesson >= 0 && s.lesson < 100 && LAYOUTS[s.layout] ? {lesson:s.lesson, layout:s.layout} : {}),
-      ...(typeof s.name === 'string' && s.name ? {name:str(s.name, 60)} : {})}));
+      ...(typeof s.name === 'string' && s.name ? {name:str(s.name, 60)} : {}),
+      ...([1, 3, 5].includes(s.min) ? {min:s.min, extras:s.extras === true} : {})}));
   for (const [id, p] of Object.entries(isObj(d.profiles) ? d.profiles : {})){
     if (!LAYOUTS[id] || !isObj(p)) continue;
     const prof = out.profiles[id] = {keyStats:{}, lessons:{}, lastLesson:Math.round(num(p.lastLesson, 0, 99) || 0)};
@@ -73,7 +74,15 @@ function cleanStore(raw){
   }
   if (LAYOUTS[d.layout]) out.layout = d.layout;
   if (LANGS[d.lang]) out.lang = d.lang;
-  if (isObj(d.settings) && typeof d.settings.hands === 'boolean') out.settings = {hands:d.settings.hands};
+  if (isObj(d.settings)){
+    const st = {};
+    if (typeof d.settings.hands === 'boolean') st.hands = d.settings.hands;
+    const ts = d.settings.test;
+    if (isObj(ts) && [1, 3, 5].includes(ts.min)) st.test = {min:ts.min, extras:ts.extras === true};
+    if (Object.keys(st).length) out.settings = st;
+  }
+  if (isObj(d.tests)) for (const [k, g] of Object.entries(d.tests))
+    if (/^[135]p?$/.test(k) && isObj(g)) (out.tests ||= {})[k] = {best:num(g.best, 0, 1000) || 0, played:Math.round(num(g.played) || 0)};
   if (ids.has(d.gameSource)) out.gameSource = d.gameSource;
   out.onboarded = true;
   return out;

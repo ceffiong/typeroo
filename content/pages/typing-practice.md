@@ -3,7 +3,7 @@ permalink: /typing-practice/
 title: "Typing Practice That Targets Your Weakest Keys"
 nav: Typing practice
 group: Practice
-order: 3
+order: 5
 h1: Typing practice that targets your weakest keys
 start: practice
 description: Free typing practice that adapts to you. Typeroo tracks how often you miss each key and drills your weakest ones. You can practice your own text too.

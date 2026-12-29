@@ -288,3 +288,6 @@ details summary{cursor:pointer;color:var(--ink-2);font-size:13px;margin-bottom:8
 #themeBtn{order:3;white-space:nowrap}
 header > .brand{order:0} header > nav{order:1} header > .kbd-pick{order:2}
 @media (max-width:600px){ #themeBtn{order:1;margin-left:auto} header > nav{order:2} header > .kbd-pick{order:3} }
+/* Typing test options */
+.seg{display:inline-flex;gap:4px}
+.chk{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink-2);cursor:pointer}

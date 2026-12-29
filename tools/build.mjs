@@ -133,7 +133,7 @@ function appPage(p){
   html = replaceBlock(html, 'intro', `<h1 class="page-h1">${esc(p.h1 || p.title)}</h1>`);
   const body = p.html.trim() ? `<div class="below-app"><article class="prose" lang="en">\n${p.html}\n</article></div>\n` : '';
   html = replaceBlock(html, 'content', body + footer());
-  const attrs = [p.start && `data-start="${esc(p.start)}"`, p.keyboard && `data-layout="${esc(p.keyboard)}"`].filter(Boolean).join(' ');
+  const attrs = [p.start && `data-start="${esc(p.start)}"`, p.keyboard && `data-layout="${esc(p.keyboard)}"`, p.minutes && `data-minutes="${esc(p.minutes)}"`].filter(Boolean).join(' ');
   if (attrs) html = html.replace('<html lang="en">', `<html lang="en" ${attrs}>`);
   return withStats(absolutize(html));
 }

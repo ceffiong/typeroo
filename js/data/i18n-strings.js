@@ -351,7 +351,15 @@ const I18N = {
     "th.auto": "Auto",
     "th.light": "Light",
     "th.dark": "Dark",
-    "th.tip": "Color theme: Auto follows your system setting"
+    "th.tip": "Color theme: Auto follows your system setting",
+    "tab.test": "Typing test",
+    "test.title": "Typing test",
+    "test.min": "{n} min",
+    "test.extras": "Punctuation and numbers",
+    "test.best": "Your best: {n} wpm",
+    "test.label": "Typing test · {n} min",
+    "test.labelX": "Typing test · {n} min · punctuation and numbers",
+    "test.msg": "You typed about {n} words. Your best for this test: {b} wpm."
   },
   "es": {
     "tab.lessons": "Lecciones",
@@ -703,7 +711,15 @@ const I18N = {
     "th.auto": "Auto",
     "th.light": "Claro",
     "th.dark": "Oscuro",
-    "th.tip": "Tema de color: Auto sigue la configuración de tu sistema"
+    "th.tip": "Tema de color: Auto sigue la configuración de tu sistema",
+    "tab.test": "Test de escritura",
+    "test.title": "Test de escritura",
+    "test.min": "{n} min",
+    "test.extras": "Puntuación y números",
+    "test.best": "Tu mejor marca: {n} ppm",
+    "test.label": "Test de escritura · {n} min",
+    "test.labelX": "Test de escritura · {n} min · puntuación y números",
+    "test.msg": "Escribiste unas {n} palabras. Tu mejor marca en este test: {b} ppm."
   },
   "fr": {
     "tab.lessons": "Leçons",
@@ -1055,7 +1071,15 @@ const I18N = {
     "th.auto": "Auto",
     "th.light": "Clair",
     "th.dark": "Sombre",
-    "th.tip": "Thème de couleurs : Auto suit le réglage de votre système"
+    "th.tip": "Thème de couleurs : Auto suit le réglage de votre système",
+    "tab.test": "Test de frappe",
+    "test.title": "Test de frappe",
+    "test.min": "{n} min",
+    "test.extras": "Ponctuation et chiffres",
+    "test.best": "Votre record : {n} mpm",
+    "test.label": "Test de frappe · {n} min",
+    "test.labelX": "Test de frappe · {n} min · ponctuation et chiffres",
+    "test.msg": "Vous avez tapé environ {n} mots. Votre record pour ce test : {b} mpm."
   },
   "de": {
     "tab.lessons": "Lektionen",
@@ -1407,7 +1431,15 @@ const I18N = {
     "th.auto": "Auto",
     "th.light": "Hell",
     "th.dark": "Dunkel",
-    "th.tip": "Farbschema: Auto folgt der Einstellung deines Systems"
+    "th.tip": "Farbschema: Auto folgt der Einstellung deines Systems",
+    "tab.test": "Tipptest",
+    "test.title": "Tipptest",
+    "test.min": "{n} Min.",
+    "test.extras": "Satzzeichen und Zahlen",
+    "test.best": "Dein Bestwert: {n} WpM",
+    "test.label": "Tipptest · {n} Min.",
+    "test.labelX": "Tipptest · {n} Min. · Satzzeichen und Zahlen",
+    "test.msg": "Du hast etwa {n} Wörter getippt. Dein Bestwert in diesem Test: {b} WpM."
   },
   "pt": {
     "tab.lessons": "Lições",
@@ -1759,7 +1791,15 @@ const I18N = {
     "th.auto": "Auto",
     "th.light": "Claro",
     "th.dark": "Escuro",
-    "th.tip": "Tema de cores: Auto segue a configuração do seu sistema"
+    "th.tip": "Tema de cores: Auto segue a configuração do seu sistema",
+    "tab.test": "Teste de digitação",
+    "test.title": "Teste de digitação",
+    "test.min": "{n} min",
+    "test.extras": "Pontuação e números",
+    "test.best": "Seu recorde: {n} ppm",
+    "test.label": "Teste de digitação · {n} min",
+    "test.labelX": "Teste de digitação · {n} min · pontuação e números",
+    "test.msg": "Você digitou cerca de {n} palavras. Seu recorde neste teste: {b} ppm."
   },
   "it": {
     "tab.lessons": "Lezioni",
@@ -2111,7 +2151,15 @@ const I18N = {
     "th.auto": "Auto",
     "th.light": "Chiaro",
     "th.dark": "Scuro",
-    "th.tip": "Tema colori: Auto segue l'impostazione del tuo sistema"
+    "th.tip": "Tema colori: Auto segue l'impostazione del tuo sistema",
+    "tab.test": "Test di digitazione",
+    "test.title": "Test di digitazione",
+    "test.min": "{n} min",
+    "test.extras": "Punteggiatura e numeri",
+    "test.best": "Il tuo record: {n} ppm",
+    "test.label": "Test di digitazione · {n} min",
+    "test.labelX": "Test di digitazione · {n} min · punteggiatura e numeri",
+    "test.msg": "Hai digitato circa {n} parole. Il tuo record in questo test: {b} ppm."
   },
   "ru": {
     "tab.lessons": "Уроки",
@@ -2471,7 +2519,15 @@ const I18N = {
     "th.auto": "Авто",
     "th.light": "Светлая",
     "th.dark": "Тёмная",
-    "th.tip": "Цветовая тема: «Авто» следует настройке вашей системы"
+    "th.tip": "Цветовая тема: «Авто» следует настройке вашей системы",
+    "tab.test": "Тест скорости",
+    "test.title": "Тест скорости печати",
+    "test.min": "{n} мин",
+    "test.extras": "Знаки препинания и цифры",
+    "test.best": "Ваш рекорд: {n} сл/мин",
+    "test.label": "Тест скорости · {n} мин",
+    "test.labelX": "Тест скорости · {n} мин · знаки и цифры",
+    "test.msg": "Вы напечатали около {n} слов. Ваш рекорд в этом тесте: {b} сл/мин."
   },
   "el": {
     "tab.lessons": "Μαθήματα",
@@ -2823,7 +2879,15 @@ const I18N = {
     "th.auto": "Αυτόματο",
     "th.light": "Ανοιχτό",
     "th.dark": "Σκούρο",
-    "th.tip": "Θέμα χρωμάτων: το Αυτόματο ακολουθεί τη ρύθμιση του συστήματός σου"
+    "th.tip": "Θέμα χρωμάτων: το Αυτόματο ακολουθεί τη ρύθμιση του συστήματός σου",
+    "tab.test": "Τεστ πληκτρολόγησης",
+    "test.title": "Τεστ πληκτρολόγησης",
+    "test.min": "{n} λεπ.",
+    "test.extras": "Στίξη και αριθμοί",
+    "test.best": "Το ρεκόρ σου: {n} λ/λ",
+    "test.label": "Τεστ πληκτρολόγησης · {n} λεπ.",
+    "test.labelX": "Τεστ πληκτρολόγησης · {n} λεπ. · στίξη και αριθμοί",
+    "test.msg": "Πληκτρολόγησες περίπου {n} λέξεις. Το ρεκόρ σου σε αυτό το τεστ: {b} λ/λ."
   },
   "ar": {
     "tab.lessons": "الدروس",
@@ -3171,7 +3235,15 @@ const I18N = {
     "th.auto": "تلقائي",
     "th.light": "فاتح",
     "th.dark": "داكن",
-    "th.tip": "سمة الألوان: الوضع التلقائي يتبع إعداد نظامك"
+    "th.tip": "سمة الألوان: الوضع التلقائي يتبع إعداد نظامك",
+    "tab.test": "اختبار الكتابة",
+    "test.title": "اختبار الكتابة",
+    "test.min": "{n} د",
+    "test.extras": "علامات الترقيم والأرقام",
+    "test.best": "أفضل نتيجة لك: {n} ك/د",
+    "test.label": "اختبار الكتابة · {n} د",
+    "test.labelX": "اختبار الكتابة · {n} د · علامات الترقيم والأرقام",
+    "test.msg": "كتبت نحو {n} كلمة. أفضل نتيجة لك في هذا الاختبار: {b} ك/د."
   },
   "hi": {
     "tab.lessons": "पाठ",
@@ -3519,6 +3591,14 @@ const I18N = {
     "th.auto": "ऑटो",
     "th.light": "हल्का",
     "th.dark": "गहरा",
-    "th.tip": "रंग थीम: ऑटो आपके सिस्टम की सेटिंग के अनुसार चलता है"
+    "th.tip": "रंग थीम: ऑटो आपके सिस्टम की सेटिंग के अनुसार चलता है",
+    "tab.test": "टाइपिंग टेस्ट",
+    "test.title": "टाइपिंग टेस्ट",
+    "test.min": "{n} मिनट",
+    "test.extras": "विराम चिह्न और अंक",
+    "test.best": "आपका सबसे अच्छा: {n} श/मि",
+    "test.label": "टाइपिंग टेस्ट · {n} मिनट",
+    "test.labelX": "टाइपिंग टेस्ट · {n} मिनट · विराम चिह्न और अंक",
+    "test.msg": "आपने लगभग {n} शब्द टाइप किए। इस टेस्ट में आपका सबसे अच्छा: {b} श/मि।"
   }
 };

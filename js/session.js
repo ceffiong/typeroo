@@ -133,7 +133,8 @@ function finish(){
   }
   const m = session.meta;
   store.sessions.push({t:Date.now(), mode:m.mode, label:m.label, wpm:+wpm.toFixed(1), acc:+acc.toFixed(1), sec:Math.round(sec),
-    ...(m.mode === 'lesson' ? {lesson:m.lesson, layout:layoutId} : {}), ...(m.name ? {name:m.name} : {})});
+    ...(m.mode === 'lesson' ? {lesson:m.lesson, layout:layoutId} : {}), ...(m.name ? {name:m.name} : {}),
+    ...(m.mode === 'test' ? {min:m.min, extras:m.extras} : {})});
   if (store.sessions.length > 500) store.sessions.splice(0, store.sessions.length - 500);
   if (session.meta.mode === 'placement'){
     if (session.keystrokes < 10) store.sessions.pop();
@@ -157,6 +158,11 @@ function finish(){
     const g = gameStore('sprint'); g.played++;
     if (Math.round(wpm) > g.best){ g.best = Math.round(wpm); newBest = true; }
   }
+  if (session.meta.mode === 'test'){
+    const tests = store.tests || (store.tests = {}), k = testKey(session.meta);
+    const g = tests[k] || (tests[k] = {best:0, played:0}); g.played++;
+    if (Math.round(wpm) > g.best){ g.best = Math.round(wpm); newBest = true; }
+  }
   if (session.meta.mode === 'perfect'){
     const g = gameStore('perfect'); g.played++;
     if (session.pos > g.best){ g.best = session.pos; newBest = true; }
@@ -170,6 +176,7 @@ function restart(){
   else if (view === 'practice') startPractice();
   else if (view === 'race') startRace();
   else if (view === 'sprint') startSprint();
+  else if (view === 'test') startTest();
   else if (view === 'perfect') startPerfect();
   else if (view === 'word') startWordGame(wgType);
   else if (view === 'custom') startCustom(true);

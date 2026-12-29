@@ -20,10 +20,14 @@
 - [x] Old sessions keep their old labels: names now follow the interface language. Exception: lesson sessions saved before this fix keep their stored name
 
 ## Features and decisions
+- [x] Typing tests of 1, 3 and 5 minutes, with an option for punctuation and numbers, and landing pages for the 3- and 5-minute tests
+- [ ] Shareable results: a "Share my result" link with a preview image (brings visitors and links)
+- [ ] Daily goal and streak on the Lessons page (brings people back)
+- [ ] Ads, when there is enough traffic: reword the "no ads" promises (footer, home page questions, games page, privacy page), add a consent banner for the EU/UK, and keep ads away from the typing area and dialog buttons
 - [x] Light/dark theme switch: Auto (follows the system), Light, Dark
 - [ ] Choose a licence (MIT suggested) and add `LICENSE`
 - [ ] Move the test scripts from the scratchpad into a `tests/` folder in the repo
 - [ ] Blog, on hold: decide who writes the posts. Topic ideas: average typing speed, learning the home row, AZERTY vs QWERTY, Dvorak vs Colemak
 - [ ] Translated landing pages (`/de/`, `/fr/`, …) so Google can rank the site in other languages, including pages for the Russian, Greek, Arabic and Hindi keyboards
 - [ ] More landing pages: one per game, and the other keyboards (Spanish, Italian, Portuguese, UK)
-- [ ] Optional: privacy-friendly visitor stats (the privacy page would need updating)
+- [x] Visitor stats with Cloudflare Web Analytics (no cookies), described on the privacy page
