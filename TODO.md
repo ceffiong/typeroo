@@ -1,9 +1,10 @@
 # Typeroo: open items
 
 ## Launch setup (on GitHub, DNS and Google)
-- [ ] Tick **Enforce HTTPS** in Settings → Pages once GitHub has issued the certificate for typeroo.org
+- [x] Pages source set to GitHub Actions (stops GitHub's Jekyll build overwriting the site)
+- [x] Tick **Enforce HTTPS** in Settings → Pages once GitHub has issued the certificate for typeroo.org
 - [ ] Verify typeroo.org in GitHub account settings → Pages (DNS TXT record), so no one else can claim it
-- [ ] Add typeroo.org to Google Search Console as a Domain property and submit `https://typeroo.org/sitemap.xml`
+- [x] Add typeroo.org to Google Search Console as a Domain property and submit `https://typeroo.org/sitemap.xml`
 
 ## Reviews
 - [ ] Read the landing page text in `content/pages/`, especially the keyboard facts and the typing-speed figures
