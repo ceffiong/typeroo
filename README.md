@@ -30,6 +30,10 @@ python3 -m http.server -d _site 8000       # then open http://localhost:8000
 
 Pushing to `main` builds and publishes the site with GitHub Actions (`.github/workflows/pages.yml`).
 
+## Tests
+
+`node tests/run.mjs` runs the tests in headless Chrome (about 25 seconds); `node tests/run.mjs all` adds the long sweep of every lesson and game on every keyboard. See [tests/README.md](tests/README.md).
+
 ## Licence
 
 MIT. See [LICENSE](LICENSE).
