@@ -89,7 +89,7 @@ function renderProgress(){
   lineChart($('#chAcc'), rows, {title:t('p.chartAcc', {n:rows.length}), field:'acc', unit:'%', fixedMax:100});
 
   // Heatmap: single-hue blue ramp; dark mode uses its own steps
-  const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+  const dark = isDarkTheme();
   const RAMP = dark ? ['#184f95','#256abf','#3987e5','#6da7ec','#b7d3f6'] : ['#cde2fb','#86b6ef','#3987e5','#1c5cab','#0d366b'];
   const INK  = dark ? ['#fff','#fff','#fff','#0b0b0b','#0b0b0b'] : ['#0b0b0b','#0b0b0b','#fff','#fff','#fff'];
   const BUCKETS = [[0.02, t('p.b1')], [0.05, t('p.b2')], [0.10, t('p.b3')], [0.20, t('p.b4')], [Infinity, t('p.b5')]];

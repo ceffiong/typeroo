@@ -17,6 +17,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Typeroo","url":"https://typeroo.org/"},{"@type":"WebApplication","name":"Typeroo","url":"https://typeroo.org/","description":"Learn to touch type for free with step-by-step lessons, a 60-second typing test, practice for your weak keys and typing games. 14 keyboard layouts.","applicationCategory":"EducationalApplication","operatingSystem":"Any (web browser with a physical keyboard)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"image":"https://typeroo.org/img/og.png"}]}</script>
 <!-- /build:head -->
 <meta name="theme-color" content="#2a78d6">
+<script>try{var th=localStorage.getItem('typeroo-theme');if(th==='light'||th==='dark')document.documentElement.dataset.theme=th}catch(e){}</script>
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
@@ -41,6 +42,7 @@
     <select id="layoutSel"></select>
     <button class="btn sm" id="detectBtn" title="Detect the keyboard layout your computer is using" data-i18n-title="hdr.detectTip" data-i18n="hdr.detect">Detect</button>
   </div>
+  <button class="btn sm" id="themeBtn" type="button">◐ Auto</button>
 </header>
 <div id="toast" role="status"></div>
 
@@ -194,6 +196,7 @@
 <script src="js/views/backup.js"></script>
 <script src="js/views/mytext.js"></script>
 <script src="js/settings.js"></script>
+<script src="js/theme.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

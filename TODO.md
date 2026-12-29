@@ -20,7 +20,7 @@
 - [ ] Sessions recorded before the translations keep their old labels in the Progress table (minor)
 
 ## Features and decisions
-- [ ] Light/dark theme switch (today the site follows the system setting)
+- [x] Light/dark theme switch: Auto (follows the system), Light, Dark
 - [ ] Choose a licence (MIT suggested) and add `LICENSE`
 - [ ] Move the test scripts from the scratchpad into a `tests/` folder in the repo
 - [ ] Blog, on hold: decide who writes the posts. Topic ideas: average typing speed, learning the home row, AZERTY vs QWERTY, Dvorak vs Colemak

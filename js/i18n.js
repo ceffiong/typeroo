@@ -18,6 +18,7 @@ function applyI18n(){
   document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
   document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
   if (typeof renderLayoutOptions === 'function') renderLayoutOptions();
+  if (typeof renderThemeBtn === 'function') renderThemeBtn();
   document.querySelectorAll('[data-i18n-title]').forEach(el => { el.title = t(el.dataset.i18nTitle); });
   const hb = document.querySelector('#handsBtn');
   if (hb) hb.textContent = t(store.settings?.hands !== false ? 'btn.hide' : 'btn.show');

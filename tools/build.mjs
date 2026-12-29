@@ -147,11 +147,13 @@ function docPage(p, inner){
     <a href="/typing-games/">Games</a>
     ${posts.length ? `<a href="/blog/"${active('/blog/')}>Blog</a>` : ''}
   </nav>
+  <button class="btn sm" id="themeBtn" type="button">◐ Auto</button>
 </header>
 <main class="prose">
 ${inner}
 </main>
 ${footer()}
+<script src="js/theme.js"></script>
 </body>
 </html>
 `);

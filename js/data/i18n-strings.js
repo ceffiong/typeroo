@@ -347,7 +347,11 @@ const I18N = {
     "kb.caps": "caps",
     "kb.shift": "shift",
     "kb.space": "space",
-    "touch.note": "Typeroo teaches typing on a physical keyboard. Connect one to your tablet, or come back on a computer."
+    "touch.note": "Typeroo teaches typing on a physical keyboard. Connect one to your tablet, or come back on a computer.",
+    "th.auto": "Auto",
+    "th.light": "Light",
+    "th.dark": "Dark",
+    "th.tip": "Color theme: Auto follows your system setting"
   },
   "es": {
     "tab.lessons": "Lecciones",
@@ -695,7 +699,11 @@ const I18N = {
     "kb.caps": "bloq mayús",
     "kb.shift": "mayús",
     "kb.space": "espacio",
-    "touch.note": "Typeroo enseña a escribir con un teclado físico. Conecta uno a tu tableta o vuelve desde un ordenador."
+    "touch.note": "Typeroo enseña a escribir con un teclado físico. Conecta uno a tu tableta o vuelve desde un ordenador.",
+    "th.auto": "Auto",
+    "th.light": "Claro",
+    "th.dark": "Oscuro",
+    "th.tip": "Tema de color: Auto sigue la configuración de tu sistema"
   },
   "fr": {
     "tab.lessons": "Leçons",
@@ -1043,7 +1051,11 @@ const I18N = {
     "kb.caps": "verr maj",
     "kb.shift": "maj",
     "kb.space": "espace",
-    "touch.note": "Typeroo apprend à taper sur un clavier physique. Connectez-en un à votre tablette ou revenez sur un ordinateur."
+    "touch.note": "Typeroo apprend à taper sur un clavier physique. Connectez-en un à votre tablette ou revenez sur un ordinateur.",
+    "th.auto": "Auto",
+    "th.light": "Clair",
+    "th.dark": "Sombre",
+    "th.tip": "Thème de couleurs : Auto suit le réglage de votre système"
   },
   "de": {
     "tab.lessons": "Lektionen",
@@ -1391,7 +1403,11 @@ const I18N = {
     "kb.caps": "Feststell",
     "kb.shift": "Umschalt",
     "kb.space": "Leertaste",
-    "touch.note": "Typeroo bringt dir das Tippen auf einer echten Tastatur bei. Schließ eine an dein Tablet an oder komm am Computer wieder."
+    "touch.note": "Typeroo bringt dir das Tippen auf einer echten Tastatur bei. Schließ eine an dein Tablet an oder komm am Computer wieder.",
+    "th.auto": "Auto",
+    "th.light": "Hell",
+    "th.dark": "Dunkel",
+    "th.tip": "Farbschema: Auto folgt der Einstellung deines Systems"
   },
   "pt": {
     "tab.lessons": "Lições",
@@ -1739,7 +1755,11 @@ const I18N = {
     "kb.caps": "caps",
     "kb.shift": "shift",
     "kb.space": "espaço",
-    "touch.note": "O Typeroo ensina a digitar num teclado físico. Conecte um ao seu tablet ou volte pelo computador."
+    "touch.note": "O Typeroo ensina a digitar num teclado físico. Conecte um ao seu tablet ou volte pelo computador.",
+    "th.auto": "Auto",
+    "th.light": "Claro",
+    "th.dark": "Escuro",
+    "th.tip": "Tema de cores: Auto segue a configuração do seu sistema"
   },
   "it": {
     "tab.lessons": "Lezioni",
@@ -2087,7 +2107,11 @@ const I18N = {
     "kb.caps": "bloc maiusc",
     "kb.shift": "maiusc",
     "kb.space": "spazio",
-    "touch.note": "Typeroo insegna a digitare su una tastiera fisica. Collegane una al tablet oppure torna da un computer."
+    "touch.note": "Typeroo insegna a digitare su una tastiera fisica. Collegane una al tablet oppure torna da un computer.",
+    "th.auto": "Auto",
+    "th.light": "Chiaro",
+    "th.dark": "Scuro",
+    "th.tip": "Tema colori: Auto segue l'impostazione del tuo sistema"
   },
   "ru": {
     "tab.lessons": "Уроки",
@@ -2443,7 +2467,11 @@ const I18N = {
     "kb.caps": "caps",
     "kb.shift": "shift",
     "kb.space": "пробел",
-    "touch.note": "Typeroo учит печатать на физической клавиатуре. Подключите её к планшету или зайдите с компьютера."
+    "touch.note": "Typeroo учит печатать на физической клавиатуре. Подключите её к планшету или зайдите с компьютера.",
+    "th.auto": "Авто",
+    "th.light": "Светлая",
+    "th.dark": "Тёмная",
+    "th.tip": "Цветовая тема: «Авто» следует настройке вашей системы"
   },
   "el": {
     "tab.lessons": "Μαθήματα",
@@ -2791,7 +2819,11 @@ const I18N = {
     "kb.caps": "caps",
     "kb.shift": "shift",
     "kb.space": "διάστημα",
-    "touch.note": "Το Typeroo διδάσκει πληκτρολόγηση σε φυσικό πληκτρολόγιο. Σύνδεσε ένα στο tablet σου ή έλα ξανά από υπολογιστή."
+    "touch.note": "Το Typeroo διδάσκει πληκτρολόγηση σε φυσικό πληκτρολόγιο. Σύνδεσε ένα στο tablet σου ή έλα ξανά από υπολογιστή.",
+    "th.auto": "Αυτόματο",
+    "th.light": "Ανοιχτό",
+    "th.dark": "Σκούρο",
+    "th.tip": "Θέμα χρωμάτων: το Αυτόματο ακολουθεί τη ρύθμιση του συστήματός σου"
   },
   "ar": {
     "tab.lessons": "الدروس",
@@ -3135,7 +3167,11 @@ const I18N = {
     "kb.caps": "caps",
     "kb.shift": "shift",
     "kb.space": "مسافة",
-    "touch.note": "يعلّمك Typeroo الكتابة على لوحة مفاتيح فعلية. وصّل لوحة مفاتيح بجهازك اللوحي، أو عد من جهاز كمبيوتر."
+    "touch.note": "يعلّمك Typeroo الكتابة على لوحة مفاتيح فعلية. وصّل لوحة مفاتيح بجهازك اللوحي، أو عد من جهاز كمبيوتر.",
+    "th.auto": "تلقائي",
+    "th.light": "فاتح",
+    "th.dark": "داكن",
+    "th.tip": "سمة الألوان: الوضع التلقائي يتبع إعداد نظامك"
   },
   "hi": {
     "tab.lessons": "पाठ",
@@ -3479,6 +3515,10 @@ const I18N = {
     "kb.caps": "caps",
     "kb.shift": "shift",
     "kb.space": "स्पेस",
-    "touch.note": "Typeroo असली कीबोर्ड पर टाइप करना सिखाता है। अपने टैबलेट से कीबोर्ड जोड़ें, या कंप्यूटर पर वापस आएँ।"
+    "touch.note": "Typeroo असली कीबोर्ड पर टाइप करना सिखाता है। अपने टैबलेट से कीबोर्ड जोड़ें, या कंप्यूटर पर वापस आएँ।",
+    "th.auto": "ऑटो",
+    "th.light": "हल्का",
+    "th.dark": "गहरा",
+    "th.tip": "रंग थीम: ऑटो आपके सिस्टम की सेटिंग के अनुसार चलता है"
   }
 };

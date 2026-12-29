@@ -23,6 +23,11 @@ function stopArcade(){
 function showOverlay(html){ const o = $('#arcOverlay'); o.innerHTML = `<div>${html}</div>`; o.style.display = 'grid'; }
 function hideOverlay(){ $('#arcOverlay').style.display = 'none'; }
 
+function arcadeColors(){
+  const cs = getComputedStyle(document.documentElement), col = n => cs.getPropertyValue(n).trim();
+  return {ink:col('--ink'), ink3:col('--ink-3'), surface:col('--surface'), surface2:col('--surface-2'), border:col('--border'),
+    accent:col('--accent'), bad:col('--bad'), s:[col('--s1'), col('--s2'), col('--s3'), col('--s4')]};
+}
 function startArcade(type){
   stopArcade();
   arcType = type;
@@ -35,11 +40,8 @@ function startArcade(type){
   const w = cv.clientWidth || 800, h = cv.clientHeight || 440;
   cv.width = w * dpr; cv.height = h * dpr;
   const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  const cs = getComputedStyle(document.documentElement), col = n => cs.getPropertyValue(n).trim();
   pendingDead = null;
-  arc = {type, ctx, w, h, letters,
-    c:{ink:col('--ink'), ink3:col('--ink-3'), surface:col('--surface'), surface2:col('--surface-2'), border:col('--border'),
-       accent:col('--accent'), bad:col('--bad'), s:[col('--s1'), col('--s2'), col('--s3'), col('--s4')]},
+  arc = {type, ctx, w, h, letters, c:arcadeColors(),
     items:[], particles:[], score:0, lives:G.lives, level:1, combo:0, bestCombo:0, cleared:0,
     keystrokes:0, errors:0, chars:0, hits:{}, miss:{}, state:'ready', spawnT:0.4, playTime:0, last:0,
     target:null, banner:null, flash:0, clock:0, jumpT:0,
