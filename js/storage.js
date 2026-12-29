@@ -1,6 +1,7 @@
 "use strict";
 /* ---------- Storage ---------- */
-const STORE_KEY = 'keystride-v1';
+const STORE_KEY = 'typeroo-v1';
+const OLD_STORE_KEY = 'keystride-v1';   // the app's earlier name: progress saved under it is picked up once
 function migrateStore(d){
   if (!d || !Array.isArray(d.sessions)) d = {sessions:[]};
   d.profiles = d.profiles || {};
@@ -12,7 +13,7 @@ function migrateStore(d){
 }
 function loadStore(){
   let d = null;
-  try { d = JSON.parse(localStorage.getItem(STORE_KEY)); } catch(e) {}
+  try { d = JSON.parse(localStorage.getItem(STORE_KEY) ?? localStorage.getItem(OLD_STORE_KEY)); } catch(e) {}
   return migrateStore(d);
 }
 let store = loadStore();
@@ -30,7 +31,7 @@ function saveStore(){
 /* ---------- Backups: export and import ----------
    An imported file is rebuilt field by field: only known fields with the right types are kept,
    so a damaged or hand-edited file can't break the app or inject markup. */
-const BACKUP_APP = 'keystride';
+const BACKUP_APP = 'typeroo', OLD_BACKUP_APPS = ['keystride'];
 function backupJSON(){
   return JSON.stringify({app:BACKUP_APP, version:1, exported:new Date().toISOString(), data:store}, null, 1);
 }
@@ -38,7 +39,7 @@ function cleanStore(raw){
   const isObj = v => !!v && typeof v === 'object' && !Array.isArray(v);
   const num = (v, min = 0, max = 1e9) => typeof v === 'number' && isFinite(v) ? Math.min(max, Math.max(min, v)) : null;
   const str = (v, max = 200) => typeof v === 'string' ? v.slice(0, max) : '';
-  const d0 = isObj(raw) && raw.app === BACKUP_APP && isObj(raw.data) ? raw.data : raw;
+  const d0 = isObj(raw) && (raw.app === BACKUP_APP || OLD_BACKUP_APPS.includes(raw.app)) && isObj(raw.data) ? raw.data : raw;
   if (!isObj(d0) || !Array.isArray(d0.sessions)) throw new Error('not-backup');
   const d = migrateStore(JSON.parse(JSON.stringify(d0)));
   const out = {profiles:{}, games:{}, custom:[]};
