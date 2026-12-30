@@ -38,3 +38,11 @@
 - [x] Ask Google Search Console to index the new pages: sitemap resubmitted 30 Dec 2026 (43 pages); indexing requested for the keyboard pages (uk, spanish, italian, portuguese, abnt2) and the ar/hi tests
 - [ ] Around 6 Jan 2027, check Search Console → Pages and request any page still "not indexed" (not yet checked: el/it tests, the other game pages)
 - [x] Visitor stats with Cloudflare Web Analytics (no cookies), described on the privacy page
+
+## Getting the word out (see docs/launch-kit.md)
+
+- [x] AlternativeTo: listing submitted 30 Dec 2026 (free queue, alternative to keybr, Typing Club, Monkeytype, Typing.com); waiting for review. If ads are added later, untick "Ad-free" there
+- [ ] Product Hunt: schedule the launch for a Tuesday to Thursday in early January
+- [ ] Hacker News: comment on a few posts from the new account first, then post Show HN (6 or 7 Jan)
+- [ ] Reddit: r/SideProject, then r/typing if its rules allow
+- [ ] GitHub: fill in the repo's About box (description, website, topics)
