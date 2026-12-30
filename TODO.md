@@ -34,5 +34,6 @@
 - [ ] Ask native speakers to read the translated pages in `content/pages/<lang>/` (written by Claude)
 - [ ] Later: translate more pages (games, keyboards) once the first ones get traffic
 - [x] More landing pages: one per game (/typing-games/…/) and the UK, Spanish, Italian, Portuguese and Brazilian ABNT2 keyboards; games column in the footer
-- [ ] Ask Google Search Console to index the new pages (or just wait: they're in the sitemap)
+- [x] Ask Google Search Console to index the new pages: sitemap resubmitted 30 Dec 2026 (43 pages); indexing requested for the keyboard pages (uk, spanish, italian, portuguese, abnt2) and the ar/hi tests
+- [ ] Around 6 Jan 2027, check Search Console → Pages and request any page still "not indexed" (not yet checked: el/it tests, the other game pages)
 - [x] Visitor stats with Cloudflare Web Analytics (no cookies), described on the privacy page
