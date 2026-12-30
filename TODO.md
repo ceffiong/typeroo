@@ -9,7 +9,7 @@
 ## Reviews
 - [ ] Read the landing page text in `content/pages/`, especially the keyboard facts and the typing-speed figures
 - [ ] Ask native speakers to review the interface translations (`js/data/i18n-strings.js`)
-- [ ] Check the "needs a physical keyboard" notice on a real phone and tablet
+- [x] Check the "needs a physical keyboard" notice on a real phone (done 30 Dec 2026; a tablet is still unchecked)
 - [ ] Check by hand that typing and games pause when you switch to another tab or app
 
 ## Bugs found in testing
