@@ -42,7 +42,7 @@
 ## Getting the word out (see docs/launch-kit.md)
 
 - [x] AlternativeTo: listing submitted 30 Dec 2026 (free queue, alternative to keybr, Typing Club, Monkeytype, Typing.com); waiting for review. If ads are added later, untick "Ad-free" there
-- [ ] Product Hunt: schedule the launch for a Tuesday to Thursday in early January
+- [x] Product Hunt: launch scheduled for Wed 6 Jan 2027, 00:01 Pacific (09:01 CET); keep that day free to answer comments
 - [ ] Hacker News: comment on a few posts from the new account first, then post Show HN (6 or 7 Jan)
 - [ ] Reddit: r/SideProject, then r/typing if its rules allow
 - [ ] GitHub: fill in the repo's About box (description, website, topics)
