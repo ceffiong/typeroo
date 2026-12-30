@@ -29,7 +29,8 @@
 - [x] Licence: MIT, in `LICENSE` (copyright holder: ceffiong)
 - [x] Tests in the repo: `node tests/run.mjs` (10 suites, about 25 seconds) and `node tests/run.mjs all` (adds the sweep)
 - [x] Tests run on GitHub before every publish (a failure stops the publish); the full tests with the sweep run every Monday and from the Actions tab
-- [ ] Blog, on hold: decide who writes the posts. Topic ideas: average typing speed, learning the home row, AZERTY vs QWERTY, Dvorak vs Colemak
+- [x] Blog: first 3 posts (average typing speed, learning the home row, QWERTY vs Dvorak vs Colemak), 30 Dec 2026
+- [ ] More blog posts. Ideas: AZERTY vs QWERTY, typing tips for children, typing with good posture, how long it takes to learn touch typing
 - [x] Translated landing pages: a home page and a typing-test page in each of the 9 other languages (`/es/`, `/fr/`, `/de/`, `/pt/`, `/it/`, `/ru/`, `/el/`, `/ar/`, `/hi/`), with hreflang links, the app labels translated in the HTML, and a Languages list in the footer. The Russian, Greek, Arabic and Hindi pages open their keyboard
 - [ ] Ask native speakers to read the translated pages in `content/pages/<lang>/` (written by Claude)
 - [ ] Later: translate more pages (games, keyboards) once the first ones get traffic
